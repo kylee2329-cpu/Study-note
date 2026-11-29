@@ -277,10 +277,7 @@
       overlay: $('#mapOverlay'),
       pins: $('#mapPins'),
       onSelect: openAgent,
-      onRoom: function (room) {
-        if (room === 'main') return;
-        setTab(room);
-      }
+      onRoom: function () {}
     });
     S.map.setMotion(S.motion);
     S.map.setSeikaMode(S.seikaMode);

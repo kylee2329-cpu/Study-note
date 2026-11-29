@@ -914,8 +914,11 @@
 
   function chaise(gg, x0, x1, y0, y1) {
     shadow(gg, (x0 + x1) / 2, (y0 + y1) / 2, 0.8, 0.5, 0.35);
-    box(gg, x0, x1, y0, y1, 0.14, 0.42, '#380c16', { top: '#551523', right: '#24070e' });
-    box(gg, x0 + 0.04, x1 - 0.04, y0 + 0.06, y1 - 0.1, 0.42, 0.55, '#4d1420', { top: '#6b2030', right: '#330a13' });
+    box(gg, x0, x1, y0, y1, 0.14, 0.4, '#2c0a11', { top: '#45121c', right: '#1c060b' });
+    box(gg, x0 + 0.04, x1 - 0.04, y0 + 0.06, y1 - 0.1, 0.4, 0.52, '#3a0e18', { top: '#551a26', right: '#280710' });
+    // 크림 퍼 담요
+    poly(gg, [P(x0 + 0.55, y0 + 0.12, 0.54), P(x1 - 0.06, y0 + 0.12, 0.54), P(x1 - 0.06, y1 - 0.14, 0.54), P(x0 + 0.55, y1 - 0.14, 0.54)],
+      vgrad(gg, P(0, 0, 0.54).y, P(0, 0, 0.5).y, [[0, '#d9c7a8'], [1, '#b39a78']]));
     // 등받이(머리 쪽)
     box(gg, x0, x0 + 0.3, y0, y1, 0.42, 0.92, '#380c16', { top: '#551523', right: '#24070e' });
     // 베개
@@ -989,7 +992,9 @@
     // 서가
     shelf(gg, 0.75, 3.6, 4.55, 5.0);
     // 러그
-    rug(gg, 1.2, 1.25, 4.05, 4.0, '#2a1d1a', '#3b2a24');
+    rug(gg, 1.35, 1.4, 3.85, 3.95, '#2a1d1a', '#3b2a24');
+    // 코너 플로어 램프
+    floorLamp(gg, 4.35, 4.55);
     // 화분
     plant(gg, 4.75, 1.0, 0.9);
     // 촛불
@@ -1204,6 +1209,7 @@
     airGlow(gg, 2.4, 2.5, 1.0, 2.6, '#ffb266', 0.06);
     airGlow(gg, 7.0, 0.8, 1.6, 3.4, '#6f9fd8', 0.06);
     airGlow(gg, 0.6, 8.7, 0.6, 7.5, '#ff8a3d', 0.09);
+    airGlow(gg, 1.9, 8.6, 1.5, 4.0, '#ff9a50', 0.06);
     airGlow(gg, 4.6, 9.4, 0.5, 5.4, '#ff8f45', 0.07);
     airGlow(gg, 7.0, 9.5, 0.6, 3.2, '#ffb066', 0.05);
     gg.restore();
@@ -1212,8 +1218,8 @@
   function drawVignette(gg) {
     var gr = gg.createRadialGradient(cw * 0.5, ch * 0.46, Math.min(cw, ch) * 0.26, cw * 0.5, ch * 0.5, Math.max(cw, ch) * 0.75);
     gr.addColorStop(0, 'rgba(0,0,0,0)');
-    gr.addColorStop(0.65, 'rgba(0,0,0,.28)');
-    gr.addColorStop(1, 'rgba(0,0,0,.72)');
+    gr.addColorStop(0.65, 'rgba(18,7,4,.30)');
+    gr.addColorStop(1, 'rgba(12,4,3,.76)');
     gg.fillStyle = gr; gg.fillRect(0, 0, cw, ch);
     // 아래쪽 어둠
     var b = gg.createLinearGradient(0, ch * 0.7, 0, ch);
@@ -1999,9 +2005,10 @@
     canvas.style.width = w + 'px';
     canvas.style.height = h + 'px';
     g = canvas.getContext('2d');
+    var first = !staticCv;
     fitView();
     buildStatic();
-    cam.zoom = 1; cam.panX = 0; cam.panY = 0;
+    if (first) { cam.zoom = 1; cam.panX = 0; cam.panY = 0; }
     buildPins();
     layoutOverlay();
   }
