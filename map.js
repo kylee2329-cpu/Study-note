@@ -50,13 +50,15 @@
   var camTween = null;
   var bgRect = { x: 0, y: 0, w: 1600, h: 900 };
 
-  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=23';
-  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sprite-working.png?v=23';
-  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sprite-resting.png?v=23';
-  var aikaImgWork = new Image(); aikaImgWork.src = 'assets/avatars/aika-sprite-working.png?v=23';
-  var aikaImgRest = new Image(); aikaImgRest.src = 'assets/avatars/aika-sprite-resting.png?v=23';
-  var leikaImgWork = new Image(); leikaImgWork.src = 'assets/avatars/leika-sprite-working.png?v=23';
-  var leikaImgRest = new Image(); leikaImgRest.src = 'assets/avatars/leika-sprite-resting.png?v=23';
+  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=24';
+  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sprite-working.png?v=24';
+  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sprite-resting.png?v=24';
+  var aikaImgWork = new Image(); aikaImgWork.src = 'assets/avatars/aika-sprite-working.png?v=24';
+  var aikaImgRest = new Image(); aikaImgRest.src = 'assets/avatars/aika-sprite-resting.png?v=24';
+  var aikaImgPool = new Image(); aikaImgPool.src = 'assets/avatars/aika-sprite-pool.png?v=24';
+  var leikaImgWork = new Image(); leikaImgWork.src = 'assets/avatars/leika-sprite-working.png?v=24';
+  var leikaImgRest = new Image(); leikaImgRest.src = 'assets/avatars/leika-sprite-resting.png?v=24';
+  var leikaImgHinoki = new Image(); leikaImgHinoki.src = 'assets/avatars/leika-sprite-hinoki.png?v=24';
 
   function seikaLook(st) {
     var mode = seikaMode;
@@ -147,7 +149,19 @@
     camTween = { sx: cam.panX, sy: cam.panY, sz: cam.zoom, tx: tx, ty: ty, tz: tz, t: 0, dur: 0.38 };
   }
 
+  function spaPos(p) {
+    var st = p.status || 'idle';
+    if (p.id === 'aika' && (st === 'idle' || st === 'resting')) return { x: 0.68, y: 0.77, inWater: 'pool' };
+    if (p.id === 'reika' && (st === 'idle' || st === 'resting')) return { x: 0.855, y: 0.695, inWater: 'hinoki' };
+    return null;
+  }
+
   function placePerson(p, instant) {
+    var spa = spaPos(p);
+    if (spa) {
+      p.x = spa.x; p.y = spa.y; p.tx = spa.x; p.ty = spa.y; p.moving = false;
+      return;
+    }
     var a = anchorFor(p.room || 'main', p.slot);
     var jx = ((p.slot % 3) - 1) * 0.012;
     var jy = (((p.slot + 1) % 2) - 0.5) * 0.01;
@@ -229,6 +243,8 @@
   }
 
   function charHeightPx(p) {
+    var spa = spaPos(p);
+    if (spa) return bgRect.h * 0.165;
     var depth = 0.84 + Math.max(0, p.y - 0.71) * 1.15;
     return bgRect.h * 0.34 * depth;
   }
@@ -245,10 +261,35 @@
   }
 
   function drawAgent(g2, a, t) {
-    var pt = P(a.x, a.y);
+    var spa = spaPos(a);
+    var pxPos = spa ? P(spa.x, spa.y) : P(a.x, a.y);
+    var pt = pxPos;
     var ch = charHeightPx(a);
     var st = a.status || 'idle';
     var stc = (STATUS[st] || STATUS.idle).color;
+
+    if (spa) {
+      var imgSpa = spa.inWater === 'pool' ? aikaImgPool : leikaImgHinoki;
+      var bobSpa = Math.sin(t * 1.8 + a.seed) * ch * 0.016;
+      g2.save();
+      g2.translate(pt.x, pt.y + bobSpa);
+      if (imgSpa.complete && imgSpa.naturalWidth > 0) {
+        var pwS = ch * (imgSpa.naturalWidth / imgSpa.naturalHeight);
+        g2.drawImage(imgSpa, -pwS * 0.5, -ch, pwS, ch);
+        // 잔잔한 물결 링
+        g2.save();
+        g2.scale(1, 0.28);
+        var r1 = pwS * (0.48 + Math.sin(t * 2.2) * 0.04);
+        g2.strokeStyle = spa.inWater === 'pool' ? 'rgba(130,230,245,0.45)' : 'rgba(255,220,170,0.42)';
+        g2.lineWidth = 1.6;
+        g2.beginPath(); g2.arc(0, 0, r1, 0, TAU); g2.stroke();
+        g2.strokeStyle = spa.inWater === 'pool' ? 'rgba(130,230,245,0.22)' : 'rgba(255,220,170,0.20)';
+        g2.beginPath(); g2.arc(0, 0, r1 * 1.28, 0, TAU); g2.stroke();
+        g2.restore();
+      }
+      g2.restore();
+      return;
+    }
 
     // 바닥 그림자
     var shW = ch * 0.22;
@@ -279,7 +320,9 @@
       var isWork = a.id === 'seika' ? (seikaLook(st) === 'work') : (st === 'working' || st === 'meeting');
       var photo = a.id === 'seika'
         ? (isWork ? seikaImgWork : seikaImgRest)
-        : (a.id === 'aika' ? (isWork ? aikaImgWork : aikaImgRest) : (isWork ? leikaImgWork : leikaImgRest));
+        : (a.id === 'aika'
+          ? (isWork ? aikaImgWork : aikaImgRest)
+          : (st === 'working' ? leikaImgWork : leikaImgRest));
       g2.save();
       g2.translate(pt.x, pt.y - bob);
       if (a.face < 0) g2.scale(-1, 1);
@@ -449,7 +492,8 @@
     keys.forEach(function (id) {
       var p = people[id], o = tags[id];
       if (!p || !o) return;
-      var pt = P(p.x, p.y);
+      var spa = spaPos(p);
+      var pt = spa ? P(spa.x, spa.y) : P(p.x, p.y);
       var ch = charHeightPx(p);
       var headY = pt.y - ch - 12;
       var sx = pt.x * cam.zoom + cam.panX;
@@ -508,6 +552,7 @@
   function stepAgents(dt, t) {
     Object.keys(people).forEach(function (id) {
       var p = people[id];
+      if (spaPos(p)) { p.moving = false; return; }
       if (!motionOn) { p.moving = false; return; }
       if (p.moving) {
         var dx = p.tx - p.x, dy = p.ty - p.y;
