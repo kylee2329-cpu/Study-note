@@ -23,7 +23,7 @@
   // 정규화 좌표 (0..1, 0..1) — 넓은 라운지·창가·1.5배 히노키탕
   var ANCHORS = {
     main: [
-      [0.145, 0.79], [0.34, 0.78], [0.43, 0.85], [0.51, 0.77], [0.56, 0.88], [0.64, 0.82]
+      [0.145, 0.79], [0.32, 0.78], [0.42, 0.86], [0.50, 0.77], [0.58, 0.88], [0.55, 0.83]
     ],
     work: [
       [0.36, 0.84], [0.48, 0.86], [0.58, 0.83], [0.28, 0.82], [0.54, 0.88]
@@ -50,11 +50,11 @@
   var camTween = null;
   var bgRect = { x: 0, y: 0, w: 1600, h: 900 };
 
-  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=25';
-  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sheet-work.png?v=25';
-  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sheet-sit.png?v=25';
-  var seikaImgWalk = new Image(); seikaImgWalk.src = 'assets/avatars/seika-sheet-walk.png?v=25';
-  var seikaImgHinoki = new Image(); seikaImgHinoki.src = 'assets/avatars/seika-sheet-hinoki.png?v=25';
+  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=26';
+  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sheet-work.png?v=26';
+  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sheet-sit.png?v=26';
+  var seikaImgWalk = new Image(); seikaImgWalk.src = 'assets/avatars/seika-sheet-walk.png?v=26';
+  var seikaImgHinoki = new Image(); seikaImgHinoki.src = 'assets/avatars/seika-sheet-hinoki.png?v=26';
   var aikaImgWork = new Image(); aikaImgWork.src = 'assets/avatars/aika-sprite-working.png?v=25';
   var aikaImgRest = new Image(); aikaImgRest.src = 'assets/avatars/aika-sprite-resting.png?v=25';
   var aikaImgPool = new Image(); aikaImgPool.src = 'assets/avatars/aika-sprite-pool.png?v=25';
@@ -246,12 +246,12 @@
 
   function charHeightPx(p) {
     var spa = spaPos(p);
-    if (spa) return bgRect.h * 0.118;
-    var depth = 0.84 + Math.max(0, p.y - 0.71) * 1.15;
+    if (spa) return bgRect.h * 0.140;
+    var depth = 0.86 + Math.max(0, p.y - 0.71) * 1.15;
     if (p.id === 'seika' && seikaLook(p.status) === 'rest' && !p.moving) {
-      return bgRect.h * 0.275 * depth;
+      return bgRect.h * 0.33 * depth;
     }
-    return bgRect.h * 0.34 * depth;
+    return bgRect.h * 0.40 * depth;
   }
 
   function rr(g2, x, y, w, h, r) {
