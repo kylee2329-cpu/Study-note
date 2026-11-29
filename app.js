@@ -268,6 +268,8 @@
 
   function bindApp() {
     $('#btnLock').addEventListener('click', lockNow);
+    window.addEventListener('resize', featherBg);
+    window.addEventListener('orientationchange', function () { setTimeout(featherBg, 250); });
     $('#btnInfo').addEventListener('click', openInfo);
 
     $$('.tab').forEach(function (b) {
@@ -384,6 +386,22 @@
     if (incoming.complete && incoming.naturalWidth) swap();
     else setTimeout(swap, 1200); // GIF 로딩이 늦어도 화면이 비지 않게
     if (fill && !fill.style.backgroundImage) fill.style.backgroundImage = 'url("' + src + '")';
+    featherBg();
+  }
+
+  // 넓은 화면에서 인물 좌우 가장자리를 부드럽게 풀어 배경과 이어지게
+  function featherBg() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var iw = vh * (2 / 3);            // 두 GIF 모두 2:3
+    if (iw > vw) iw = vw;
+    var side = (vw - iw) / 2;
+    var f = Math.min(90, side * 0.55);
+    var mask = side < 24 ? '' : ('linear-gradient(90deg, transparent 0px, #000 ' + (side + f) + 'px, #000 ' + (vw - side - f) + 'px, transparent ' + vw + 'px)');
+    ['bgA', 'bgB'].forEach(function (id) {
+      var el = document.getElementById(id); if (!el) return;
+      el.style.webkitMaskImage = mask;
+      el.style.maskImage = mask;
+    });
   }
 
   /* =========================================================

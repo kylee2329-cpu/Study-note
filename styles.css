@@ -420,6 +420,12 @@ button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:trans
 @media (min-width:1280px){
   .app{grid-template-columns:320px 1fr 440px}
 }
+@media (max-width:430px){
+  .seg button{padding:6px 8px;font-size:11px}
+  .chipbtn{padding:6px 9px;font-size:11px}
+  .brand-name{font-size:14px;letter-spacing:.1em}
+  .tab{padding:6px 11px;font-size:12px}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
