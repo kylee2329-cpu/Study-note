@@ -522,7 +522,7 @@
     if (!host) return;
     var st = statusOf('seika');
     var s = STATUS[st];
-    var working = st === 'working' || st === 'meeting';
+    var working = seikaLook() === 'working';
     var line = taskOf('seika');
     host.innerHTML =
       '<div class="sc-top"><span class="sc-ring"><img src="assets/avatars/seika.jpg" alt="" /></span>' +
@@ -740,6 +740,7 @@
       '    <div class="kv"><span>지금 하는 일</span><b id="mdlTask">' + esc(taskOf(id)) + '</b></div>',
       '    <div class="kv"><span>자리</span><b id="mdlRoom">' + (ROOMS[normRoom(a.room)] || '라운지') + ' · ' + (a.updatedAt ? ago(a.updatedAt) : '기록 없음') + '</b></div>',
       isSeika ? '    <p class="note-line">실시간 상태가 <b>작업·회의</b>면 코발트 수트와 태블릿, <b>휴식·대기</b>면 크림 니트와 머그로 지도 위 모습과 위 카드가 함께 바뀝니다.</p>' : '',
+      isSeika ? '    <button type="button" class="gold mapbtn" id="btnMapSeika">지도에서 세이카 보기</button>' : '',
       '    <div class="info-foot"><span class="led" style="background:' + s.color + '"></span><span>합동 비서실 실시간 상태</span></div>',
       '  </div>',
       '</div>'
@@ -749,12 +750,20 @@
     el.addEventListener('click', function (e) {
       if (e.target === el || e.target.classList.contains('x')) el.remove();
     });
+    var mapBtn = $('#btnMapSeika', el);
+    if (mapBtn) mapBtn.addEventListener('click', function () {
+      el.remove();
+      setTab('office');
+      setTimeout(function () { if (S.map) S.map.focusRoom('main'); }, 120);
+    });
     if (isSeika) {
       var img = $('#seikaGif', el);
       var load = $('#gifLoad', el);
-      img.addEventListener('load', function () { load.classList.add('off'); });
-      img.addEventListener('error', function () { load.classList.add('off'); });
-      if (img.complete && img.naturalWidth > 200) load.classList.add('off');
+      var hideLoad = function () { load.classList.add('off'); setTimeout(function () { load.style.display = 'none'; }, 400); };
+      img.addEventListener('load', hideLoad);
+      img.addEventListener('error', hideLoad);
+      if (img.complete) hideLoad();
+      setTimeout(hideLoad, 4000);
       $('#previewSeg', el).addEventListener('click', function (e) {
         var b = e.target.closest('button[data-p]'); if (!b) return;
         S.seikaMode = b.dataset.p;
@@ -784,6 +793,7 @@
       }
       var badge = $('#gifBadge');
       if (badge) badge.textContent = hero === 'working' ? '🌙 일하는 세이카' : '🕯 쉬는 세이카';
+      img.alt = '세이카 ' + (hero === 'working' ? '작업' : '휴식') + ' 모션';
     }
     if (S.map) S.map.setSeikaMode(S.seikaMode);
     renderSeikaCard();
