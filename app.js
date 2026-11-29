@@ -776,7 +776,7 @@
 
   function seikaAva() { return seikaLook() === 'working' ? 'assets/avatars/seika-working.jpg' : 'assets/avatars/seika-resting.jpg'; }
   function aikaAva() {
-    var st = (agents.aika && agents.aika.status) || 'idle';
+    var st = statusOf('aika');
     return (st === 'working' || st === 'meeting') ? 'assets/avatars/aika-working.jpg' : 'assets/avatars/aika-resting.jpg';
   }
   function seikaLook() {
