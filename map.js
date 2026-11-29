@@ -441,8 +441,8 @@
     reflectStreak(gg, 6.9, 0.35, 2.2, 0.10, '#9dc0ea', 0.08);
     reflectStreak(gg, 11.4, 0.35, 2.4, 0.12, '#a8c8f0', 0.09);
     reflectStreak(gg, 0.35, 3.4, 2.0, 0.10, '#8fb6e8', 0.07);
-    reflectStreak(gg, 0.7, 8.8, 3.0, 0.22, '#ff9b4f', 0.16);
-    reflectStreak(gg, 7.4, 9.3, 2.6, 0.14, '#ffb066', 0.07);
+    reflectStreak(gg, 0.7, 8.8, 3.6, 0.26, '#ff9b4f', 0.26);
+    reflectStreak(gg, 7.4, 9.3, 2.8, 0.16, '#ffb066', 0.1);
     gg.restore();
   }
 
@@ -841,18 +841,24 @@
       box(gg, l[0] - 0.025, l[0] + 0.025, l[1] - 0.025, l[1] + 0.025, 0, 0.2, '#87642f', { top: '#d8b878' });
     });
     // 좌판
-    box(gg, x0 + 0.06, x1 - 0.06, y0 + 0.1, y1 - 0.16, 0.2, 0.44, '#5a2814', { top: '#7a3c20', right: '#4a1d0d' });
+    box(gg, x0 + 0.06, x1 - 0.06, y0 + 0.1, y1 - 0.16, 0.2, 0.44, '#3a0d18', { top: '#521524', right: '#2c0911' });
     // 등받이 (카메라 쪽)
-    box(gg, x0 + 0.04, x1 - 0.04, y1 - 0.2, y1, 0.44, 0.94, '#632c16', { top: '#8f4a28', right: '#4c2110', left: '#3a1608' });
-    box(gg, x0 + 0.02, x1 - 0.02, y1 - 0.2, y1 + 0.02, 0.94, 1.02, '#74361c', { top: '#a05a33' });
+    box(gg, x0 + 0.04, x1 - 0.04, y1 - 0.2, y1, 0.44, 0.94, '#46111f', { top: '#6b1e2f', right: '#340b14', left: '#280710' });
+    box(gg, x0 + 0.02, x1 - 0.02, y1 - 0.2, y1 + 0.02, 0.94, 1.02, '#571727', { top: '#7d2537' });
     // 팔걸이
-    box(gg, x0, x0 + 0.13, y0 + 0.06, y1 - 0.04, 0.44, 0.68, '#632c16', { top: '#95502c', right: '#4c2110' });
-    box(gg, x1 - 0.13, x1, y0 + 0.06, y1 - 0.04, 0.44, 0.68, '#632c16', { top: '#95502c', right: '#4c2110' });
+    box(gg, x0, x0 + 0.13, y0 + 0.06, y1 - 0.04, 0.44, 0.68, '#46111f', { top: '#6b1e2f', right: '#340b14' });
+    box(gg, x1 - 0.13, x1, y0 + 0.06, y1 - 0.04, 0.44, 0.68, '#46111f', { top: '#6b1e2f', right: '#340b14' });
     // 쿠션
-    box(gg, x0 + 0.15, x1 - 0.15, y0 + 0.14, y0 + 0.46, 0.44, 0.6, '#7a3a1e', { top: '#9d5230', right: '#5f2712' });
+    box(gg, x0 + 0.15, x1 - 0.15, y0 + 0.14, y0 + 0.46, 0.44, 0.6, '#521524', { top: '#73202f', right: '#380c15' });
     line(gg, P(x0 + 0.17, y0 + 0.16, 0.605), P(x1 - 0.17, y0 + 0.16, 0.605), 'rgba(255,200,150,.2)', 1.1);
     // 등쿠션
-    box(gg, x0 + 0.2, x1 - 0.2, y1 - 0.3, y1 - 0.2, 0.55, 0.86, '#8a4526', { top: '#a8603a' });
+    box(gg, x0 + 0.2, x1 - 0.2, y1 - 0.3, y1 - 0.2, 0.55, 0.86, '#6b1e2f', { top: '#8a2c3f' });
+    // 황동 스터드
+    for (var sx2 = x0 + 0.1; sx2 < x1 - 0.06; sx2 += 0.12) {
+      var sp2 = P(sx2, y1 + 0.015, 1.02);
+      gg.fillStyle = 'rgba(246,214,158,.75)';
+      gg.beginPath(); gg.arc(sp2.x, sp2.y, 0.8, 0, TAU); gg.fill();
+    }
   }
 
   function sideTable(gg, x, y) {
@@ -895,17 +901,23 @@
     [x0 + 0.25, x0 + 0.45, x0 + 0.65].forEach(function (cx) {
       cyl(gg, cx, y1 - 0.18, 0.035, 0.46, 0.62, 'rgba(220,235,240,.55)');
     });
-    airGlow(gg, (x0 + x1) / 2, (y0 + y1) / 2, 1.1, 0.9, '#ffae66', 0.16);
+    // 샴페인 버킷
+    cyl(gg, x1 - 0.2, y0 + 0.22, 0.13, 0.94, 1.14, '#d8cfae');
+    cyl(gg, x1 - 0.2, y0 + 0.22, 0.1, 1.14, 1.16, '#f4ecd2');
+    cyl(gg, x1 - 0.2, y0 + 0.22, 0.04, 1.05, 1.42, '#2f4a2a');
+    cyl(gg, x1 - 0.2, y0 + 0.22, 0.022, 1.42, 1.5, '#c9a263');
+    airGlow(gg, x1 - 0.2, y0 + 0.22, 1.25, 0.55, '#fff0c8', 0.22);
+    airGlow(gg, (x0 + x1) / 2, (y0 + y1) / 2, 1.1, 1.1, '#ffae66', 0.2);
     // 촛불
     candle(gg, x0 + 0.15, y1 - 0.45, 0.94, 0.24, 0.05);
   }
 
   function chaise(gg, x0, x1, y0, y1) {
     shadow(gg, (x0 + x1) / 2, (y0 + y1) / 2, 0.8, 0.5, 0.35);
-    box(gg, x0, x1, y0, y1, 0.14, 0.42, '#4a1220', { top: '#6d1c2c', right: '#360d17' });
-    box(gg, x0 + 0.04, x1 - 0.04, y0 + 0.06, y1 - 0.1, 0.42, 0.55, '#6d2431', { top: '#8d3343', right: '#521924' });
+    box(gg, x0, x1, y0, y1, 0.14, 0.42, '#380c16', { top: '#551523', right: '#24070e' });
+    box(gg, x0 + 0.04, x1 - 0.04, y0 + 0.06, y1 - 0.1, 0.42, 0.55, '#4d1420', { top: '#6b2030', right: '#330a13' });
     // 등받이(머리 쪽)
-    box(gg, x0, x0 + 0.3, y0, y1, 0.42, 0.92, '#4a1220', { top: '#6d1c2c', right: '#360d17' });
+    box(gg, x0, x0 + 0.3, y0, y1, 0.42, 0.92, '#380c16', { top: '#551523', right: '#24070e' });
     // 베개
     box(gg, x0 + 0.36, x0 + 0.72, y0 + 0.18, y0 + 0.6, 0.55, 0.74, '#c9b394', { top: '#e6d4b4' });
     box(gg, x0 + 0.4, x0 + 0.7, y0 + 0.7, y1 - 0.2, 0.55, 0.68, '#7d1d2b', { top: '#a83043' });
@@ -928,6 +940,8 @@
 
   /* ---------------- 작업실 ---------------- */
   function drawWork(gg) {
+    // 작업실 펜던트
+    pendant(gg, 2.15, 2.85, 2.62);
     // 책상 (왼쪽 창가를 향해 길게)
     shadow(gg, 2.1, 2.9, 1.2, 1.0, 0.35);
     box(gg, 1.05, 2.85, 1.45, 4.45, 0.72, 0.79, '#241a14', { top: '#4a3426', right: '#2b1e15', left: '#1a110c' });
@@ -939,14 +953,15 @@
     // 노트북
     box(gg, 1.5, 1.95, 2.2, 2.65, 0.79, 0.81, '#2a2a2e', { top: '#43434a' });
     poly(gg, [P(1.5, 2.2, 0.81), P(1.95, 2.2, 0.81), P(1.95, 2.26, 1.14), P(1.5, 2.26, 1.14)], '#1c2430');
-    airGlow(gg, 1.72, 2.3, 1.0, 0.55, '#8fc6ff', 0.22);
+    airGlow(gg, 1.72, 2.3, 1.0, 0.75, '#8fc6ff', 0.34);
+    floorPool(gg, 1.7, 2.4, 1.5, '#7fb8f0', 0.1);
     line(gg, P(1.55, 2.24, 1.1), P(1.9, 2.24, 1.1), 'rgba(150,205,255,.5)', 1);
     // 데스크 램프
     cyl(gg, 2.55, 1.8, 0.09, 0.79, 0.83, '#8a6a35');
     line(gg, P(2.55, 1.8, 0.83), P(2.45, 1.85, 1.32), '#a98646', 2);
     poly(gg, [P(2.36, 1.8, 1.32), P(2.56, 1.8, 1.32), P(2.52, 1.8, 1.5), P(2.4, 1.8, 1.5)], '#c9a263');
-    airGlow(gg, 2.45, 1.85, 1.3, 0.85, '#ffbe78', 0.36);
-    floorPool(gg, 2.3, 2.2, 1.7, '#ffa050', 0.16);
+    airGlow(gg, 2.45, 1.85, 1.3, 1.05, '#ffc684', 0.46);
+    floorPool(gg, 2.3, 2.2, 2.1, '#ffa050', 0.24);
     // 서류 · 컵
     box(gg, 2.1, 2.5, 3.0, 3.3, 0.79, 0.805, '#d9cdb6', { top: '#efe6d2' });
     cyl(gg, 2.35, 3.65, 0.075, 0.79, 0.9, '#e8dcc6');
@@ -955,7 +970,7 @@
     // 서가
     shelf(gg, 0.75, 3.6, 4.55, 5.0);
     // 러그
-    rug(gg, 1.3, 1.2, 4.4, 4.2, '#2a1d1a', '#3b2a24');
+    rug(gg, 1.2, 1.25, 4.05, 4.0, '#2a1d1a', '#3b2a24');
     // 화분
     plant(gg, 4.75, 1.0, 0.9);
     // 촛불
@@ -1096,9 +1111,14 @@
     cyl(gg, 7.32, 0.97, 0.07, 1.16, 1.3, '#a8865a');
     // 리딩 체어
     shadow(gg, 6.6, 4.2, 0.55, 0.4, 0.35);
-    box(gg, 6.2, 7.0, 3.6, 4.4, 0.18, 0.44, '#2a3a34', { top: '#3c5148', right: '#22302b' });
-    box(gg, 6.2, 7.0, 4.2, 4.44, 0.44, 0.95, '#2a3a34', { top: '#3c5148' });
-    box(gg, 6.2, 6.34, 3.6, 4.4, 0.44, 0.66, '#2a3a34', { top: '#3c5148' });
+    box(gg, 6.2, 7.0, 3.6, 4.4, 0.18, 0.44, '#1e3a30', { top: '#31584a', right: '#162a23' });
+    box(gg, 6.2, 7.0, 4.2, 4.44, 0.44, 0.95, '#24463a', { top: '#3b6b58', right: '#18332a' });
+    box(gg, 6.2, 6.34, 3.6, 4.4, 0.44, 0.66, '#24463a', { top: '#3b6b58', right: '#18332a' });
+    box(gg, 6.3, 6.9, 3.7, 4.1, 0.44, 0.58, '#2c5546', { top: '#3f735f' });
+    // 골드 다리
+    [[6.26, 3.66], [6.94, 3.66], [6.26, 4.34], [6.94, 4.34]].forEach(function (l) {
+      box(gg, l[0] - 0.025, l[0] + 0.025, l[1] - 0.025, l[1] + 0.025, 0, 0.18, '#a98646');
+    });
     // 망원경
     telescope(gg, 7.6, 2.4);
     // 화분
@@ -1113,11 +1133,13 @@
       var q = P(x + o[0], y + o[1], 0);
       line(gg, top, q, 'rgba(201,162,99,.6)', 1.3);
     });
-    var a = P(x, y, 1.15), b = P(x - 0.55, y + 0.5, 1.55);
-    line(gg, a, b, '#b08a48', 6);
-    line(gg, a, b, 'rgba(255,225,180,.35)', 2);
-    var c = P(x - 0.62, y + 0.56, 1.6);
-    gg.fillStyle = '#c9a263'; gg.beginPath(); gg.arc(c.x, c.y, 2.4, 0, TAU); gg.fill();
+    var a = P(x, y, 1.15), b = P(x - 0.72, y + 0.66, 1.72);
+    line(gg, a, b, '#8a6a35', 10);
+    line(gg, a, b, '#b08a48', 7);
+    line(gg, a, b, 'rgba(255,225,180,.4)', 2);
+    var c = P(x - 0.8, y + 0.73, 1.78);
+    gg.fillStyle = '#c9a263'; gg.beginPath(); gg.arc(c.x, c.y, 4.2, 0, TAU); gg.fill();
+    gg.fillStyle = 'rgba(20,14,10,.9)'; gg.beginPath(); gg.arc(c.x, c.y, 2.6, 0, TAU); gg.fill();
   }
 
   function plant(gg, x, y, k) {
@@ -1193,9 +1215,9 @@
 
     // 화구 전체를 채우는 열기
     var cx = P(FIRE.x - 0.03, midY, 0.72);
-    var rr = U(1.15);
+    var rr = U(0.95);
     var gr = g2.createRadialGradient(cx.x, cx.y, 0, cx.x, cx.y, rr);
-    gr.addColorStop(0, 'rgba(255,206,140,' + (0.5 * flick) + ')');
+    gr.addColorStop(0, 'rgba(255,206,140,' + (0.42 * flick) + ')');
     gr.addColorStop(0.4, 'rgba(255,120,45,' + (0.26 * flick) + ')');
     gr.addColorStop(1, 'rgba(255,60,10,0)');
     g2.fillStyle = gr;
@@ -1205,7 +1227,7 @@
     var oc = P(0.7, midY, 1.0);
     var orad = U(3.9);
     var og = g2.createRadialGradient(oc.x, oc.y, 0, oc.x, oc.y, orad);
-    og.addColorStop(0, 'rgba(255,158,80,' + (0.26 * flick) + ')');
+    og.addColorStop(0, 'rgba(255,158,80,' + (0.2 * flick) + ')');
     og.addColorStop(0.32, 'rgba(255,110,40,' + (0.12 * flick) + ')');
     og.addColorStop(1, 'rgba(255,70,10,0)');
     g2.fillStyle = og;
@@ -1426,41 +1448,46 @@
     g2.fillStyle = look.hair;
     var style = look.style;
     if (outfit === 'rest' && a.id === 'seika') style = 'long';
+    // 뒤머리
     if (style === 'long' || style === 'wave') {
       g2.beginPath();
-      g2.ellipse(hx, hy + 0.06, hr * 1.16, hr * 1.2, 0, Math.PI * 0.92, Math.PI * 2.08);
-      g2.lineTo(hx + hr * 1.05, hy + 0.42);
-      g2.quadraticCurveTo(hx, hy + 0.3, hx - hr * 1.05, hy + 0.42);
+      g2.ellipse(hx, hy + 0.1, hr * 1.12, hr * 1.18, 0, Math.PI * 0.85, Math.PI * 2.15);
+      g2.lineTo(hx + hr * 1.02, hy + hr * 1.5);
+      g2.quadraticCurveTo(hx, hy + hr * 1.15, hx - hr * 1.02, hy + hr * 1.5);
       g2.closePath(); g2.fill();
     } else if (style === 'pony' || style === 'high') {
-      g2.beginPath(); g2.arc(hx + 0.17, hy + 0.12, hr * 0.42, 0, TAU); g2.fill();
+      g2.beginPath(); g2.ellipse(hx + hr * 0.9, hy + hr * 0.25, hr * 0.34, hr * 0.62, -0.4, 0, TAU); g2.fill();
     } else if (style === 'bun') {
       g2.beginPath(); g2.arc(hx, hy - hr * 1.02, hr * 0.42, 0, TAU); g2.fill();
     }
-    // 앞머리
+    // 앞머리 캡 (얼굴은 아래 60%가 보이게)
     g2.beginPath();
-    g2.ellipse(hx, hy - 0.055, hr * 1.05, hr * 0.86, 0, Math.PI * 1.02, Math.PI * 1.98);
-    g2.quadraticCurveTo(hx + hr * 0.5, hy - 0.02, hx + hr * 0.98, hy + 0.18);
-    g2.quadraticCurveTo(hx + 0.02, hy + 0.04, hx - hr * 0.98, hy + 0.17);
+    g2.ellipse(hx, hy - 0.035, hr * 1.02, hr * 0.99, 0, Math.PI * 1.02, Math.PI * 1.98);
+    g2.lineTo(hx + hr * 1.0, hy + hr * 0.12);
+    g2.quadraticCurveTo(hx + hr * 0.55, hy - hr * 0.18, hx + hr * 0.14, hy - hr * 0.02);
+    g2.quadraticCurveTo(hx - hr * 0.35, hy - hr * 0.22, hx - hr * 1.0, hy + hr * 0.1);
     g2.closePath(); g2.fill();
     // 옆머리
-    g2.beginPath(); g2.ellipse(hx - hr * 0.94, hy + 0.06, hr * 0.3, hr * 0.72, 0, 0, TAU); g2.fill();
-    g2.beginPath(); g2.ellipse(hx + hr * 0.94, hy + 0.06, hr * 0.3, hr * 0.72, 0, 0, TAU); g2.fill();
+    g2.beginPath(); g2.ellipse(hx - hr * 0.95, hy + hr * 0.18, hr * 0.17, hr * 0.58, 0.06, 0, TAU); g2.fill();
+    g2.beginPath(); g2.ellipse(hx + hr * 0.95, hy + hr * 0.18, hr * 0.17, hr * 0.58, -0.06, 0, TAU); g2.fill();
+    // 머리카락 하이라이트
+    g2.strokeStyle = 'rgba(255,205,160,.22)'; g2.lineWidth = 0.012;
+    g2.beginPath(); g2.arc(hx - hr * 0.15, hy - hr * 0.18, hr * 0.72, Math.PI * 1.12, Math.PI * 1.62); g2.stroke();
 
     // 얼굴
     g2.fillStyle = '#241713';
-    g2.beginPath(); g2.ellipse(hx - 0.09, hy + 0.02, 0.024, 0.031, 0, 0, TAU); g2.fill();
-    g2.beginPath(); g2.ellipse(hx + 0.09, hy + 0.02, 0.024, 0.031, 0, 0, TAU); g2.fill();
+    g2.beginPath(); g2.ellipse(hx - 0.092, hy + 0.075, 0.026, 0.033, 0, 0, TAU); g2.fill();
+    g2.beginPath(); g2.ellipse(hx + 0.092, hy + 0.075, 0.026, 0.033, 0, 0, TAU); g2.fill();
     g2.fillStyle = 'rgba(255,255,255,.85)';
-    g2.beginPath(); g2.arc(hx - 0.083, hy + 0.008, 0.009, 0, TAU); g2.fill();
-    g2.beginPath(); g2.arc(hx + 0.097, hy + 0.008, 0.009, 0, TAU); g2.fill();
+    g2.beginPath(); g2.arc(hx - 0.085, hy + 0.063, 0.009, 0, TAU); g2.fill();
+    g2.beginPath(); g2.arc(hx + 0.099, hy + 0.063, 0.009, 0, TAU); g2.fill();
     // 볼터치
-    g2.fillStyle = 'rgba(232,130,110,.22)';
-    g2.beginPath(); g2.arc(hx - 0.13, hy + 0.075, 0.032, 0, TAU); g2.fill();
-    g2.beginPath(); g2.arc(hx + 0.13, hy + 0.075, 0.032, 0, TAU); g2.fill();
+    g2.fillStyle = 'rgba(232,130,110,.26)';
+    g2.beginPath(); g2.arc(hx - 0.135, hy + 0.135, 0.032, 0, TAU); g2.fill();
+    g2.beginPath(); g2.arc(hx + 0.135, hy + 0.135, 0.032, 0, TAU); g2.fill();
     // 입
     g2.strokeStyle = 'rgba(160,80,70,.65)'; g2.lineWidth = 0.012;
-    g2.beginPath(); g2.arc(hx, hy + 0.075, 0.026, 0.35, Math.PI - 0.35); g2.stroke();
+    g2.beginPath(); g2.arc(hx, hy + 0.155, 0.026, 0.35, Math.PI - 0.35); g2.stroke();
 
     // 소품
     if (outfit !== 'rest') {
@@ -1697,6 +1724,18 @@
   }
 
   function updateTagContent() {
+    var now = Date.now();
+    var ids = Object.keys(people);
+    var ranked = ids.slice().sort(function (a, b) { return (people[b].updatedAt || 0) - (people[a].updatedAt || 0); });
+    var showBubbles = {};
+    ids.forEach(function (id) { if (people[id].hero) showBubbles[id] = 1; });
+    ranked.forEach(function (id) {
+      if (!(people[id].updatedAt && now - people[id].updatedAt < 20 * 60000)) return;
+      showBubbles[id] = 1;
+    });
+    var cnt = Object.keys(showBubbles).length;
+    ranked.forEach(function (id) { if (cnt < 4 && !showBubbles[id]) { showBubbles[id] = 1; cnt++; } });
+    if (hoverId && people[hoverId]) showBubbles[hoverId] = 1;
     Object.keys(tags).forEach(function (id) {
       var p = people[id], o = tags[id];
       if (!p || !o) return;
@@ -1721,7 +1760,7 @@
       o.wrap.classList.toggle('is-offline', p.status === 'offline');
       var txt = p.bubble || '';
       if (o.bub.textContent !== txt) o.bub.textContent = txt;
-      o.bub.classList.toggle('on', !!txt);
+      o.bub.classList.toggle('on', !!txt && !!showBubbles[id]);
     });
   }
 
@@ -1860,6 +1899,7 @@
         if (id !== hoverId) {
           hoverId = id;
           canvas.style.cursor = id ? 'pointer' : 'grab';
+          updateTagContent();
         }
       }
     });
