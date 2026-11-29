@@ -50,18 +50,18 @@
   var camTween = null;
   var bgRect = { x: 0, y: 0, w: 1600, h: 900 };
 
-  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=31';
-  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sheet-work.png?v=31';
-  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sheet-sit.png?v=31';
-  var seikaImgWalk = new Image(); seikaImgWalk.src = 'assets/avatars/seika-sheet-walk.png?v=31';
-  var seikaImgHinoki = new Image(); seikaImgHinoki.src = 'assets/avatars/seika-sheet-hinoki.png?v=31';
-  var aikaImgWork = new Image(); aikaImgWork.src = 'assets/avatars/aika-sprite-working.png?v=31';
-  var aikaImgRest = new Image(); aikaImgRest.src = 'assets/avatars/aika-sprite-resting.png?v=31';
-  var aikaImgPool = new Image(); aikaImgPool.src = 'assets/avatars/aika-sprite-pool.png?v=31';
-  var leikaImgWork = new Image(); leikaImgWork.src = 'assets/avatars/leika-sheet-work.png?v=31';
-  var leikaImgRest = new Image(); leikaImgRest.src = 'assets/avatars/leika-sheet-sit.png?v=31';
-  var leikaImgWalk = new Image(); leikaImgWalk.src = 'assets/avatars/leika-sheet-walk.png?v=31';
-  var leikaImgHinoki = new Image(); leikaImgHinoki.src = 'assets/avatars/leika-sheet-hinoki.png?v=31';
+  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=32';
+  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sheet-work.png?v=32';
+  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sheet-sit.png?v=32';
+  var seikaImgWalk = new Image(); seikaImgWalk.src = 'assets/avatars/seika-sheet-walk.png?v=32';
+  var seikaImgHinoki = new Image(); seikaImgHinoki.src = 'assets/avatars/seika-sheet-hinoki.png?v=32';
+  var aikaImgWork = new Image(); aikaImgWork.src = 'assets/avatars/aika-sprite-working.png?v=32';
+  var aikaImgRest = new Image(); aikaImgRest.src = 'assets/avatars/aika-sprite-resting.png?v=32';
+  var aikaImgPool = new Image(); aikaImgPool.src = 'assets/avatars/aika-sprite-pool.png?v=32';
+  var leikaImgWork = new Image(); leikaImgWork.src = 'assets/avatars/leika-sheet-work.png?v=32';
+  var leikaImgRest = new Image(); leikaImgRest.src = 'assets/avatars/leika-sheet-sit.png?v=32';
+  var leikaImgWalk = new Image(); leikaImgWalk.src = 'assets/avatars/leika-sheet-walk.png?v=32';
+  var leikaImgHinoki = new Image(); leikaImgHinoki.src = 'assets/avatars/leika-sheet-hinoki.png?v=32';
 
   function seikaLook(st) {
     var mode = seikaMode;
