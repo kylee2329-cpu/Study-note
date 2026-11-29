@@ -32,7 +32,7 @@
     { id: 'cloie', name: '클로이', role: '리서치·CS' },
     { id: 'aika', name: '아이카', role: '콘텐츠·광고' },
     { id: 'peika', name: '페이카', role: '정산·세무' },
-    { id: 'reika', name: '미라', role: '비서실' }
+    { id: 'reika', name: '레이카', role: '비서실' }
   ];
 
   var TRACKS = ['assets/audio/01-airport-lounge.mp3', 'assets/audio/05-cool-vibes.mp3'];
@@ -52,6 +52,10 @@
     return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
+  }
+  // 말풍선 안의 **강조**만 굵게 (나머지는 그대로 텍스트)
+  function rich(t) {
+    return esc(t).replace(/\*\*([^*\n]{1,120})\*\*/g, '<b>$1</b>');
   }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
@@ -544,7 +548,7 @@
         '</div>';
       html.push(
         '<div class="' + cls + '">' + who +
-        '<div class="bub">' + esc(m.text) + '</div>' +
+        '<div class="bub">' + rich(m.text) + '</div>' +
         '<div class="tm">' + hhmm(m.ts) + (pendingIds[m.id] ? ' · 전송 중' : '') + '</div>' +
         '</div>'
       );
