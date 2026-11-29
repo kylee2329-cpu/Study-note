@@ -46,6 +46,7 @@
     return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
   }
   function shade(hex, amt) {
+    if (typeof hex !== 'string' || hex.charAt(0) !== '#') return hex;
     var c = hexToRgb(hex);
     var f = amt < 0 ? 0 : 255, p = Math.abs(amt);
     return 'rgb(' + Math.round(c[0] + (f - c[0]) * p) + ',' + Math.round(c[1] + (f - c[1]) * p) + ',' + Math.round(c[2] + (f - c[2]) * p) + ')';
