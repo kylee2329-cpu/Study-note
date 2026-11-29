@@ -50,7 +50,7 @@
   var camTween = null;
   var bgRect = { x: 0, y: 0, w: 1600, h: 900 };
 
-  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=28';
+  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=30';
   var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sheet-work.png?v=28';
   var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sheet-sit.png?v=28';
   var seikaImgWalk = new Image(); seikaImgWalk.src = 'assets/avatars/seika-sheet-walk.png?v=28';
@@ -743,21 +743,23 @@
       list.forEach(function (a, i) {
         seen[a.id] = 1;
         var p = people[a.id];
-        if (!p) {
+        var isNew = !p;
+        if (isNew) {
           p = people[a.id] = {
             id: a.id, slot: i, x: 0, y: 0, tx: 0, ty: 0, face: 1,
             phase: Math.random() * 3, seed: Math.random() * TAU,
             nextWander: 4 + Math.random() * 8, moving: false
           };
-          p.room = a.room || 'main';
-          placePerson(p, true);
         }
-        var roomChanged = p.room !== a.room;
+        var prevSpa = isNew ? null : spaPos(p);
+        var roomChanged = !isNew && (p.room !== (a.room || 'main'));
         p.name = a.name; p.role = a.role; p.hero = !!a.hero; p.avatar = a.avatar;
         p.status = a.status; p.task = a.task; p.updatedAt = a.updatedAt;
         p.bubble = a.task || '';
         p.room = a.room || 'main';
-        if (roomChanged) placePerson(p, false);
+        var nowSpa = spaPos(p);
+        if (isNew) placePerson(p, true);
+        else if (roomChanged || (!!prevSpa !== !!nowSpa)) placePerson(p, false);
       });
       Object.keys(people).forEach(function (id) { if (!seen[id]) delete people[id]; });
       var sig = Object.keys(people).join(',');
