@@ -1812,16 +1812,19 @@
       var bw = o.w, bh = o.hero ? 30 : 26;
       var bx = sx - bw / 2, by = sy - (o.hero ? 74 : 34) - bh;
       if (by < 6) by = sy + 8;
-      for (var k = 0; k < placed.length; k++) {
-        var r = placed[k];
-        if (bx < r.x + r.w && bx + bw > r.x && by < r.y + r.h && by + bh > r.y) {
-          by = r.y - bh - 6;
-          if (by < 4) by = r.y + r.h + 6;
+      var vis = o.bub.classList.contains('on');
+      if (vis) {
+        for (var k = 0; k < placed.length; k++) {
+          var r = placed[k];
+          if (bx < r.x + r.w && bx + bw > r.x && by < r.y + r.h && by + bh > r.y) {
+            by = r.y - bh - 6;
+            if (by < 4) by = r.y + r.h + 6;
+          }
         }
       }
       o.bub.style.transform = 'translate(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px)';
       o.bub.style.width = bw + 'px';
-      placed.push({ x: bx, y: by, w: bw, h: bh });
+      if (vis) placed.push({ x: bx, y: by, w: bw, h: bh });
     });
   }
 
