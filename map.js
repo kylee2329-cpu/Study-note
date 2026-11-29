@@ -950,8 +950,19 @@
     [[1.15, 1.55], [2.75, 1.55], [1.15, 4.35], [2.75, 4.35]].forEach(function (l) {
       box(gg, l[0] - 0.035, l[0] + 0.035, l[1] - 0.035, l[1] + 0.035, 0, 0.72, '#8a6a35', { top: '#d8b878' });
     });
+    // 책상 가죽 매트
+    box(gg, 1.22, 2.72, 1.72, 4.15, 0.79, 0.796, '#1b1410', { top: '#2a1f18' });
+    line(gg, P(1.22, 1.72, 0.797), P(2.72, 1.72, 0.797), 'rgba(201,162,99,.4)', 1);
+    line(gg, P(2.72, 1.72, 0.797), P(2.72, 4.15, 0.797), 'rgba(201,162,99,.3)', 1);
+    // 모니터 (카메라 쪽으로 빛)
+    box(gg, 2.42, 2.66, 3.28, 3.92, 0.79, 0.83, '#26262c', { top: '#3c3c44' });
+    box(gg, 2.5, 2.58, 3.5, 3.7, 0.83, 1.02, '#26262c');
+    box(gg, 2.34, 2.42, 3.16, 4.04, 0.98, 1.42, '#14161c', { top: '#2c3038', right: '#0f1116' });
+    poly(gg, [P(2.425, 3.2, 1.0), P(2.425, 4.0, 1.0), P(2.425, 4.0, 1.4), P(2.425, 3.2, 1.4)], 'rgba(90,150,215,.55)');
+    line(gg, P(2.43, 3.3, 1.22), P(2.43, 3.9, 1.22), 'rgba(190,230,255,.65)', 1);
+    airGlow(gg, 2.4, 3.6, 1.2, 1.1, '#7fbcff', 0.28);
     // 노트북
-    box(gg, 1.5, 1.95, 2.2, 2.65, 0.79, 0.81, '#2a2a2e', { top: '#43434a' });
+    box(gg, 1.5, 1.95, 2.2, 2.65, 0.796, 0.816, '#2a2a2e', { top: '#43434a' });
     poly(gg, [P(1.5, 2.2, 0.81), P(1.95, 2.2, 0.81), P(1.95, 2.26, 1.14), P(1.5, 2.26, 1.14)], '#1c2430');
     airGlow(gg, 1.72, 2.3, 1.0, 0.75, '#8fc6ff', 0.34);
     floorPool(gg, 1.7, 2.4, 1.5, '#7fb8f0', 0.1);
@@ -964,7 +975,15 @@
     floorPool(gg, 2.3, 2.2, 2.1, '#ffa050', 0.24);
     // 서류 · 컵
     box(gg, 2.1, 2.5, 3.0, 3.3, 0.79, 0.805, '#d9cdb6', { top: '#efe6d2' });
-    cyl(gg, 2.35, 3.65, 0.075, 0.79, 0.9, '#e8dcc6');
+    cyl(gg, 2.2, 3.85, 0.075, 0.796, 0.9, '#e8dcc6');
+    airGlow(gg, 2.2, 3.85, 0.92, 0.3, '#ffd9a0', 0.12);
+    // 펜 컵 · 소품
+    cyl(gg, 1.35, 1.95, 0.06, 0.796, 0.9, '#3a2a1c');
+    line(gg, P(1.35, 1.95, 0.9), P(1.4, 1.93, 1.05), '#e0c084', 1.2);
+    line(gg, P(1.35, 1.97, 0.9), P(1.31, 1.99, 1.02), '#c46d7a', 1.2);
+    // 서류 뭉치
+    box(gg, 1.6, 2.15, 1.8, 2.05, 0.796, 0.83, '#d9cdb6', { top: '#efe6d2' });
+    box(gg, 1.65, 2.1, 1.82, 2.02, 0.83, 0.85, '#e6dcc8', { top: '#f6efdd' });
     // 사무의자
     officeChair(gg, 3.3, 2.95);
     // 서가
@@ -1431,35 +1450,40 @@
       rr(g2, 0.175, -0.98, 0.075, 0.34 - swing * 0.02, 0.035);
     }
 
+    // 헤어 스타일
+    var hx = 0, hy = -1.29, hr = 0.295;
+    var style = look.style;
+    if (outfit === 'rest' && a.id === 'seika') style = 'long';
+
     // 목
-    g2.fillStyle = look.skin;
+    g2.fillStyle = shade(look.skin, -0.08);
     rr(g2, -0.045, -1.12, 0.09, 0.08, 0.02);
 
-    // 머리
-    var hx = 0, hy = -1.29, hr = 0.295;
+    // 뒤머리 (얼굴 뒤)
+    g2.fillStyle = shade(look.hair, -0.12);
+    if (style === 'long' || style === 'wave') {
+      g2.beginPath();
+      g2.ellipse(hx, hy + 0.08, hr * 1.14, hr * 1.16, 0, 0, TAU);
+      g2.rect(hx - hr * 1.05, hy + 0.1, hr * 2.1, hr * 1.25);
+      g2.fill();
+    } else if (style === 'pony' || style === 'high') {
+      g2.beginPath(); g2.ellipse(hx + hr * 0.92, hy + hr * 0.22, hr * 0.32, hr * 0.66, -0.35, 0, TAU); g2.fill();
+    } else if (style === 'bun') {
+      g2.beginPath(); g2.arc(hx, hy - hr * 1.0, hr * 0.42, 0, TAU); g2.fill();
+    } else {
+      g2.beginPath(); g2.ellipse(hx, hy - hr * 0.05, hr * 1.05, hr * 1.02, 0, 0, TAU); g2.fill();
+    }
+
+    // 머리 (얼굴)
     var skinG = g2.createRadialGradient(hx - hr * 0.3, hy - hr * 0.35, hr * 0.1, hx, hy, hr * 1.15);
-    skinG.addColorStop(0, '#fff0dc');
+    skinG.addColorStop(0, '#fff3e2');
     skinG.addColorStop(0.55, look.skin);
-    skinG.addColorStop(1, shade(look.skin, -0.22));
+    skinG.addColorStop(1, shade(look.skin, -0.2));
     g2.fillStyle = skinG;
     g2.beginPath(); g2.ellipse(hx, hy, hr, hr * 1.04, 0, 0, TAU); g2.fill();
 
-    // 헤어
+    // 헤어 캡
     g2.fillStyle = look.hair;
-    var style = look.style;
-    if (outfit === 'rest' && a.id === 'seika') style = 'long';
-    // 뒤머리
-    if (style === 'long' || style === 'wave') {
-      g2.beginPath();
-      g2.ellipse(hx, hy + 0.1, hr * 1.12, hr * 1.18, 0, Math.PI * 0.85, Math.PI * 2.15);
-      g2.lineTo(hx + hr * 1.02, hy + hr * 1.5);
-      g2.quadraticCurveTo(hx, hy + hr * 1.15, hx - hr * 1.02, hy + hr * 1.5);
-      g2.closePath(); g2.fill();
-    } else if (style === 'pony' || style === 'high') {
-      g2.beginPath(); g2.ellipse(hx + hr * 0.9, hy + hr * 0.25, hr * 0.34, hr * 0.62, -0.4, 0, TAU); g2.fill();
-    } else if (style === 'bun') {
-      g2.beginPath(); g2.arc(hx, hy - hr * 1.02, hr * 0.42, 0, TAU); g2.fill();
-    }
     // 앞머리 캡 (얼굴은 아래 60%가 보이게)
     g2.beginPath();
     g2.ellipse(hx, hy - 0.035, hr * 1.02, hr * 0.99, 0, Math.PI * 1.02, Math.PI * 1.98);
