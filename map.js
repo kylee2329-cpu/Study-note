@@ -23,13 +23,13 @@
   // 정규화 좌표 (0..1, 0..1) — 넓은 라운지·창가·1.5배 히노키탕
   var ANCHORS = {
     main: [
-      [0.145, 0.79], [0.32, 0.78], [0.42, 0.86], [0.50, 0.77], [0.58, 0.88], [0.55, 0.83]
+      [0.145, 0.79], [0.30, 0.78], [0.40, 0.86], [0.48, 0.77], [0.56, 0.88], [0.53, 0.83]
     ],
     work: [
-      [0.36, 0.84], [0.48, 0.86], [0.58, 0.83], [0.28, 0.82], [0.54, 0.88]
+      [0.36, 0.84], [0.46, 0.86], [0.54, 0.83], [0.28, 0.82], [0.52, 0.88]
     ],
     meet: [
-      [0.34, 0.74], [0.43, 0.73], [0.51, 0.74], [0.38, 0.76], [0.47, 0.76]
+      [0.32, 0.74], [0.40, 0.73], [0.48, 0.74], [0.36, 0.76], [0.45, 0.76]
     ]
   };
 
@@ -50,17 +50,18 @@
   var camTween = null;
   var bgRect = { x: 0, y: 0, w: 1600, h: 900 };
 
-  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=27';
-  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sheet-work.png?v=27';
-  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sheet-sit.png?v=27';
-  var seikaImgWalk = new Image(); seikaImgWalk.src = 'assets/avatars/seika-sheet-walk.png?v=27';
-  var seikaImgHinoki = new Image(); seikaImgHinoki.src = 'assets/avatars/seika-sheet-hinoki.png?v=27';
-  var aikaImgWork = new Image(); aikaImgWork.src = 'assets/avatars/aika-sprite-working.png?v=25';
-  var aikaImgRest = new Image(); aikaImgRest.src = 'assets/avatars/aika-sprite-resting.png?v=25';
-  var aikaImgPool = new Image(); aikaImgPool.src = 'assets/avatars/aika-sprite-pool.png?v=25';
-  var leikaImgWork = new Image(); leikaImgWork.src = 'assets/avatars/leika-sprite-working.png?v=25';
-  var leikaImgRest = new Image(); leikaImgRest.src = 'assets/avatars/leika-sprite-resting.png?v=25';
-  var leikaImgHinoki = new Image(); leikaImgHinoki.src = 'assets/avatars/leika-sprite-hinoki.png?v=25';
+  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=28';
+  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sheet-work.png?v=28';
+  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sheet-sit.png?v=28';
+  var seikaImgWalk = new Image(); seikaImgWalk.src = 'assets/avatars/seika-sheet-walk.png?v=28';
+  var seikaImgHinoki = new Image(); seikaImgHinoki.src = 'assets/avatars/seika-sheet-hinoki.png?v=28';
+  var aikaImgWork = new Image(); aikaImgWork.src = 'assets/avatars/aika-sprite-working.png?v=28';
+  var aikaImgRest = new Image(); aikaImgRest.src = 'assets/avatars/aika-sprite-resting.png?v=28';
+  var aikaImgPool = new Image(); aikaImgPool.src = 'assets/avatars/aika-sprite-pool.png?v=28';
+  var leikaImgWork = new Image(); leikaImgWork.src = 'assets/avatars/leika-sheet-work.png?v=28';
+  var leikaImgRest = new Image(); leikaImgRest.src = 'assets/avatars/leika-sheet-sit.png?v=28';
+  var leikaImgWalk = new Image(); leikaImgWalk.src = 'assets/avatars/leika-sheet-walk.png?v=28';
+  var leikaImgHinoki = new Image(); leikaImgHinoki.src = 'assets/avatars/leika-sheet-hinoki.png?v=28';
 
   function seikaLook(st) {
     var mode = seikaMode;
@@ -265,6 +266,35 @@
     g2.fill();
   }
 
+  function drawSpriteElastic(g2, img, dx, dy, dw, dh, t, seed, isSpa, isMoving) {
+    if (!motionOn) {
+      g2.drawImage(img, dx, dy, dw, dh);
+      return;
+    }
+    var sw = img.naturalWidth, sh = img.naturalHeight;
+    var y0 = isSpa ? 0.44 : 0.21;
+    var y1 = isSpa ? 0.78 : 0.37;
+    var freq = isMoving ? 5.4 : (isSpa ? 3.2 : 2.3);
+    var amp = (isMoving ? 0.015 : (isSpa ? 0.016 : 0.009)) * dh;
+    var phase = t * freq + seed;
+    var shift = (Math.sin(phase) + 0.35 * Math.sin(phase * 2.0 + 0.7)) * amp;
+
+    // 상단 고정 (머리/어깨)
+    g2.drawImage(img, 0, 0, sw, sh * y0, dx, dy, dw, dh * y0);
+    // 가슴 밴드 탄력 스트립 (이음새 없이 종 모양 곡선)
+    var steps = 8;
+    for (var i = 0; i < steps; i++) {
+      var u0 = i / steps, u1 = (i + 1) / steps;
+      var sy0 = sh * (y0 + (y1 - y0) * u0);
+      var sy1 = sh * (y0 + (y1 - y0) * u1);
+      var dy0 = dy + dh * (y0 + (y1 - y0) * u0) + Math.sin(Math.PI * u0) * shift;
+      var dy1 = dy + dh * (y0 + (y1 - y0) * u1) + Math.sin(Math.PI * u1) * shift;
+      g2.drawImage(img, 0, sy0, sw, Math.max(1, sy1 - sy0), dx, dy0, dw, Math.max(1, dy1 - dy0 + 0.6));
+    }
+    // 하단 고정 (허리/치마/다리 — 소파나 바닥은 전혀 안 움직임)
+    g2.drawImage(img, 0, sh * y1, sw, sh * (1 - y1), dx, dy + dh * y1, dw, dh * (1 - y1));
+  }
+
   function drawAgent(g2, a, t) {
     var spa = spaPos(a);
     var pxPos = spa ? P(spa.x, spa.y) : P(a.x, a.y);
@@ -280,7 +310,7 @@
       g2.translate(pt.x, pt.y + bobSpa);
       if (imgSpa.complete && imgSpa.naturalWidth > 0) {
         var pwS = ch * (imgSpa.naturalWidth / imgSpa.naturalHeight);
-        g2.drawImage(imgSpa, -pwS * 0.5, -ch, pwS, ch);
+        drawSpriteElastic(g2, imgSpa, -pwS * 0.5, -ch, pwS, ch, t, a.seed, true, false);
         // 잔잔한 물결 링
         g2.save();
         g2.scale(1, 0.28);
@@ -327,7 +357,7 @@
         ? (a.moving ? seikaImgWalk : (isWork ? seikaImgWork : seikaImgRest))
         : (a.id === 'aika'
           ? (isWork ? aikaImgWork : aikaImgRest)
-          : (st === 'working' ? leikaImgWork : leikaImgRest));
+          : (a.moving ? leikaImgWalk : leikaImgWork));
       g2.save();
       g2.translate(pt.x, pt.y - bob);
       if (a.face < 0) g2.scale(-1, 1);
@@ -337,7 +367,7 @@
         g2.shadowColor = 'rgba(0,0,0,0.6)';
         g2.shadowBlur = 14;
         g2.shadowOffsetY = 4;
-        g2.drawImage(photo, -pw * 0.5, -ch, pw, ch);
+        drawSpriteElastic(g2, photo, -pw * 0.5, -ch, pw, ch, t, a.seed, false, a.moving);
       }
       g2.restore();
       return;
