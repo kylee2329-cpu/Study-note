@@ -668,5 +668,5 @@
     }
   };
 
-  window.OfficeMap = M;
+  window.PenthouseMap = M;
 })();
