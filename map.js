@@ -1836,7 +1836,7 @@
       o.wrap.style.zIndex = (1000 + Math.round((p.x + p.y) * 10)).toString();
       // 말풍선 위치
       var bw = o.w, bh = o.hero ? 30 : 26;
-      var bx = sx - bw / 2, by = sy - (o.hero ? 74 : 34) - bh;
+      var bx = sx - bw / 2, by = sy - (o.hero ? 86 : 40) - bh;
       if (by < 6) by = sy + 8;
       var vis = o.bub.classList.contains('on');
       if (vis) {

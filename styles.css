@@ -264,7 +264,7 @@ a { color: var(--gold); }
 
 /* 말풍선 */
 .mbub {
-  position: absolute; left: 0; top: 0;
+  position: absolute; left: 0; top: 0; z-index: 1400;
   padding: 6px 9px; border-radius: 10px 10px 10px 3px;
   background: linear-gradient(180deg, rgba(46, 28, 18, .92), rgba(24, 15, 11, .92));
   border: 1px solid rgba(201, 162, 99, .28);
