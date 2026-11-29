@@ -17,19 +17,19 @@
     cloie: { skin: '#f6d8c2', hair: '#3b241c', style: 'wave', suit: '#7c4d6b', accent: '#f5e1ee' },
     aika:  { skin: '#f5d5be', hair: '#231715', style: 'long', suit: '#5b4269', accent: '#f3e5f5' },
     peika: { skin: '#f2cfb5', hair: '#2c201b', style: 'pony', suit: '#3a5f58', accent: '#e0f2ef' },
-    leika: { skin: '#f4d3bc', hair: '#291a20', style: 'bun',  suit: '#52487a', accent: '#ebe6fa' }
+    reika: { skin: '#f4d3bc', hair: '#291a20', style: 'bun',  suit: '#52487a', accent: '#ebe6fa' }
   };
 
-  // 정규화 좌표 (0..1, 0..1) — 넓은 라운지·창가·풀사이드·히노키탕 동선
+  // 정규화 좌표 (0..1, 0..1) — 넓은 라운지·창가·풀사이드·히노키탕(물 밖 바닥)
   var ANCHORS = {
     main: [
-      [0.18, 0.85], [0.31, 0.78], [0.43, 0.86], [0.51, 0.76], [0.64, 0.91], [0.85, 0.88]
+      [0.18, 0.85], [0.28, 0.78], [0.39, 0.86], [0.47, 0.75], [0.51, 0.91], [0.91, 0.89]
     ],
     work: [
-      [0.54, 0.88], [0.68, 0.91], [0.84, 0.89], [0.46, 0.84], [0.76, 0.90]
+      [0.49, 0.89], [0.90, 0.89], [0.38, 0.88], [0.25, 0.88], [0.89, 0.84]
     ],
     meet: [
-      [0.34, 0.74], [0.44, 0.73], [0.52, 0.74], [0.39, 0.76], [0.48, 0.76]
+      [0.32, 0.74], [0.41, 0.73], [0.49, 0.74], [0.36, 0.76], [0.45, 0.76]
     ]
   };
 
@@ -50,13 +50,13 @@
   var camTween = null;
   var bgRect = { x: 0, y: 0, w: 1600, h: 900 };
 
-  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=22';
-  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sprite-working.png?v=22';
-  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sprite-resting.png?v=22';
-  var aikaImgWork = new Image(); aikaImgWork.src = 'assets/avatars/aika-sprite-working.png?v=22';
-  var aikaImgRest = new Image(); aikaImgRest.src = 'assets/avatars/aika-sprite-resting.png?v=22';
-  var leikaImgWork = new Image(); leikaImgWork.src = 'assets/avatars/leika-sprite-working.png?v=22';
-  var leikaImgRest = new Image(); leikaImgRest.src = 'assets/avatars/leika-sprite-resting.png?v=22';
+  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=23';
+  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sprite-working.png?v=23';
+  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sprite-resting.png?v=23';
+  var aikaImgWork = new Image(); aikaImgWork.src = 'assets/avatars/aika-sprite-working.png?v=23';
+  var aikaImgRest = new Image(); aikaImgRest.src = 'assets/avatars/aika-sprite-resting.png?v=23';
+  var leikaImgWork = new Image(); leikaImgWork.src = 'assets/avatars/leika-sprite-working.png?v=23';
+  var leikaImgRest = new Image(); leikaImgRest.src = 'assets/avatars/leika-sprite-resting.png?v=23';
 
   function seikaLook(st) {
     var mode = seikaMode;
@@ -275,7 +275,7 @@
     if (a.moving) bob = Math.abs(Math.sin(a.phase * 9)) * ch * 0.025;
     else if (motionOn) bob = (Math.sin(t * 1.6 + a.seed) * 0.5 + 0.5) * ch * 0.008;
 
-    if (a.id === 'seika' || a.id === 'aika' || a.id === 'leika') {
+    if (a.id === 'seika' || a.id === 'aika' || a.id === 'reika') {
       var isWork = a.id === 'seika' ? (seikaLook(st) === 'work') : (st === 'working' || st === 'meeting');
       var photo = a.id === 'seika'
         ? (isWork ? seikaImgWork : seikaImgRest)
@@ -382,7 +382,7 @@
       var tag = document.createElement('button');
       tag.type = 'button';
       tag.className = 'mtag';
-      if (p.hero || p.id === 'aika' || p.id === 'leika') {
+      if (p.hero || p.id === 'aika' || p.id === 'reika') {
         tag.innerHTML =
           '<span class="mring"><img src="' + (p.avatar || '') + '" alt="" /><i class="ring"></i></span>' +
           '<span class="mcard">' +
@@ -424,10 +424,11 @@
         var avImg = o.tag.querySelector('.mring img');
         var wantAv = seikaLook(p.status) === 'work' ? 'assets/avatars/seika-working.jpg' : 'assets/avatars/seika-resting.jpg';
         if (avImg && avImg.getAttribute('src') !== wantAv) avImg.setAttribute('src', wantAv);
-      } else if (id === 'aika' || id === 'leika') {
+      } else if (id === 'aika' || id === 'reika') {
         var avImgA = o.tag.querySelector('.mring img');
         var isWorkA = (p.status === 'working' || p.status === 'meeting');
-        var wantAvA = isWorkA ? ('assets/avatars/' + id + '-working.jpg') : ('assets/avatars/' + id + '-resting.jpg');
+        var prefix = id === 'reika' ? 'leika' : id;
+        var wantAvA = isWorkA ? ('assets/avatars/' + prefix + '-working.jpg') : ('assets/avatars/' + prefix + '-resting.jpg');
         if (avImgA && avImgA.getAttribute('src') !== wantAvA) avImgA.setAttribute('src', wantAvA);
       }
       o.wrap.classList.toggle('is-offline', st === 'offline');
@@ -453,8 +454,8 @@
       var headY = pt.y - ch - 12;
       var sx = pt.x * cam.zoom + cam.panX;
       var sy = headY * cam.zoom + cam.panY;
-      var tw = (p.hero || p.id === 'aika' || p.id === 'leika') ? 156 : 106;
-      var th = (p.hero || p.id === 'aika' || p.id === 'leika') ? 46 : 28;
+      var tw = (p.hero || p.id === 'aika' || p.id === 'reika') ? 156 : 106;
+      var th = (p.hero || p.id === 'aika' || p.id === 'reika') ? 46 : 28;
       for (var pass = 0; pass < 3; pass++) {
         for (var k = 0; k < placed.length; k++) {
           var r = placed[k];
