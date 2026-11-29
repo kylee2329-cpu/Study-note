@@ -502,7 +502,7 @@
       var s = STATUS[st];
       html.push(
         '<button type="button" class="railcard' + (m.hero ? ' hero' : '') + '" data-id="' + m.id + '">' +
-        '<img class="rava" src="' + (m.id === 'seika' ? seikaAva() : (m.id === 'aika' ? aikaAva() : m.avatar)) + '" alt="" />' +
+        '<img class="rava" src="' + (m.id === 'seika' ? seikaAva() : ((m.id === 'aika' || m.id === 'leika') ? spriteAva(m.id) : m.avatar)) + '" alt="" />' +
         '<span class="rmeta"><b>' + esc(nameOf(m.id)) + '</b>' +
         '<em class="rst" style="color:' + s.color + '"><i style="background:' + s.color + '"></i>' + s.label + ' · ' + esc(ROOMS[normRoom(live(m.id).room)] || '라운지') + '</em>' +
         '<span class="rtask">' + esc(taskOf(m.id)) + '</span></span>' +
@@ -539,7 +539,7 @@
       var st = statusOf(m.id), s = STATUS[st];
       var a = live(m.id);
       return '<article class="scard' + (m.hero ? ' hero' : '') + '" data-id="' + m.id + '">' +
-        '<div class="sc-head"><img src="' + (m.id === 'seika' ? seikaAva() : (m.id === 'aika' ? aikaAva() : m.avatar)) + '" alt="" />' +
+        '<div class="sc-head"><img src="' + (m.id === 'seika' ? seikaAva() : ((m.id === 'aika' || m.id === 'leika') ? spriteAva(m.id) : m.avatar)) + '" alt="" />' +
         '<div><b>' + esc(nameOf(m.id)) + '</b><em>' + esc(m.role) + '</em></div>' +
         '<span class="pill" style="color:' + s.color + ';border-color:' + s.color + '55"><i style="background:' + s.color + '"></i>' + s.label + '</span></div>' +
         '<p class="sc-task">' + esc(taskOf(m.id)) + '</p>' +
@@ -775,9 +775,9 @@
   }
 
   function seikaAva() { return seikaLook() === 'working' ? 'assets/avatars/seika-working.jpg' : 'assets/avatars/seika-resting.jpg'; }
-  function aikaAva() {
-    var st = statusOf('aika');
-    return (st === 'working' || st === 'meeting') ? 'assets/avatars/aika-working.jpg' : 'assets/avatars/aika-resting.jpg';
+  function spriteAva(id) {
+    var st = statusOf(id);
+    return (st === 'working' || st === 'meeting') ? ('assets/avatars/' + id + '-working.jpg') : ('assets/avatars/' + id + '-resting.jpg');
   }
   function seikaLook() {
     var st = statusOf('seika');
