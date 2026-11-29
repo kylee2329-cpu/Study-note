@@ -50,11 +50,11 @@
   var camTween = null;
   var bgRect = { x: 0, y: 0, w: 1600, h: 900 };
 
-  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=26';
-  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sheet-work.png?v=26';
-  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sheet-sit.png?v=26';
-  var seikaImgWalk = new Image(); seikaImgWalk.src = 'assets/avatars/seika-sheet-walk.png?v=26';
-  var seikaImgHinoki = new Image(); seikaImgHinoki.src = 'assets/avatars/seika-sheet-hinoki.png?v=26';
+  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=27';
+  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sheet-work.png?v=27';
+  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sheet-sit.png?v=27';
+  var seikaImgWalk = new Image(); seikaImgWalk.src = 'assets/avatars/seika-sheet-walk.png?v=27';
+  var seikaImgHinoki = new Image(); seikaImgHinoki.src = 'assets/avatars/seika-sheet-hinoki.png?v=27';
   var aikaImgWork = new Image(); aikaImgWork.src = 'assets/avatars/aika-sprite-working.png?v=25';
   var aikaImgRest = new Image(); aikaImgRest.src = 'assets/avatars/aika-sprite-resting.png?v=25';
   var aikaImgPool = new Image(); aikaImgPool.src = 'assets/avatars/aika-sprite-pool.png?v=25';
