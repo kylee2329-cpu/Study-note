@@ -40,7 +40,7 @@
   /* ---------------- 상태 ---------------- */
   var S = {
     agents: {}, msgs: [], pending: [], seenIds: {},
-    mode: 'auto', hud: true, tab: 'office', who: 'owner',
+    mode: 'auto', hud: true, tab: 'office', who: 'owner', focus: 'seika',
     conn: 'idle', bg: '', built: false, unlocked: false,
     music: false, musicIdx: 0, timerMsg: null, timerAgent: null, lastKey: ''
   };
@@ -145,6 +145,7 @@
     hintEl.textContent = 'PIN 4자리를 입력하세요'; hintEl.classList.remove('bad');
     lockEl.classList.add('out');
     if (!S.built) buildApp();
+    else { setTab(S.tab); renderAgents(); }
     $('#app').hidden = false;
     setTimeout(function () { lockEl.hidden = true; }, 520);
     startPolling();
@@ -355,14 +356,14 @@
   var layerA = null, layerB = null, curLayer = 'a';
 
   function heroMotion() {
-    var h = AGENTS[0];
-    return h.motion || {};
+    var m = agentMeta(S.focus);
+    return (m && m.motion) || {};
   }
   function resolvedBg() {
     var m = heroMotion();
-    if (S.mode === 'working') return m.working;
-    if (S.mode === 'resting') return m.resting;
-    var st = (S.agents.seika && S.agents.seika.status) || 'offline';
+    var st = (S.agents[S.focus] && S.agents[S.focus].status) || 'offline';
+    if (S.mode === 'working') return m.working || m.resting;
+    if (S.mode === 'resting') return m.resting || m.working;
     return (st === 'working' || st === 'meeting') ? m.working : m.resting;
   }
   function updateBg() {
@@ -422,8 +423,15 @@
     return STATUS[a.status] ? a.status : 'offline';
   }
 
+  var railSig = '';
   function renderAgents() {
     var rail = $('#rail'); if (!rail) return;
+    var sig = JSON.stringify(AGENTS.map(function (m) {
+      var a = S.agents[m.id] || {};
+      return [m.id, a.name || '', a.status || '', a.task || '', a.updatedAt || 0, S.focus];
+    }));
+    if (sig === railSig && rail.childElementCount) { updateDockSub(); return; }
+    railSig = sig;
     var html = [];
     AGENTS.forEach(function (meta) {
       var live = S.agents[meta.id] || {};
@@ -433,7 +441,8 @@
       var fresh = live.updatedAt && (Date.now() - live.updatedAt < 30 * 60000);
       html.push(
         '<article class="agent' + (meta.hero ? ' hero' : '') + '" data-live="' + (S.agents[meta.id] ? '1' : '0') + '"' +
-        ' data-status="' + st + '">' +
+        ' data-status="' + st + '" data-motion="' + (meta.motion ? '1' : '0') + '"' +
+        (S.focus === meta.id ? ' data-focus="1"' : '') + '>' +
         '<div class="row"><span class="nm">' + esc(agentName(meta.id, live)) + '</span>' +
         '<span class="st"><i></i>' + label + '</span></div>' +
         '<div class="task">' + esc(task) + '</div>' +
@@ -441,11 +450,25 @@
       );
     });
     rail.innerHTML = html.join('');
-    var sub = $('#dockSub');
-    if (sub) {
-      var seika = S.agents.seika;
-      sub.textContent = seika && seika.updatedAt ? '세이카 ' + ago(seika.updatedAt) : (S.conn === 'live' ? '연결됨' : '연결 중…');
-    }
+    $$('.agent', rail).forEach(function (el, i) {
+      el.addEventListener('click', function () {
+        var meta = AGENTS[i];
+        if (!meta.motion) { toast(agentName(meta.id, S.agents[meta.id]) + ' 모션은 아직 없어요'); return; }
+        if (S.focus === meta.id) return;
+        S.focus = meta.id;
+        S.bg = '';
+        updateBg();
+        toast(agentName(meta.id, S.agents[meta.id]) + ' 배경으로 전환');
+      });
+    });
+    updateDockSub();
+  }
+
+  function updateDockSub() {
+    var sub = $('#dockSub'); if (!sub) return;
+    var a = S.agents[S.focus];
+    if (a && a.updatedAt) sub.textContent = agentName(S.focus, a) + ' ' + ago(a.updatedAt);
+    else sub.textContent = S.conn === 'live' ? '연결됨' : (S.conn === 'error' ? '연결 실패' : '연결 중…');
   }
 
   /* =========================================================
