@@ -168,8 +168,8 @@
     var a = anchorFor(p.room || 'main', p.slot);
     var jx = ((p.slot % 3) - 1) * 0.012;
     var jy = (((p.slot + 1) % 2) - 0.5) * 0.01;
-    var tx = Math.max(0.12, Math.min(0.90, a[0] + jx));
-    var ty = Math.max(0.71, Math.min(0.89, a[1] + jy));
+    var tx = Math.max(0.14, Math.min(0.56, a[0] + jx));
+    var ty = Math.max(0.72, Math.min(0.89, a[1] + jy));
     if (instant) {
       p.x = tx; p.y = ty; p.tx = tx; p.ty = ty; p.moving = false;
     } else {
@@ -607,7 +607,7 @@
         p.nextWander -= dt;
         if (p.nextWander <= 0) {
           var a = anchorFor(p.room || 'main', p.slot);
-          p.tx = Math.max(0.14, Math.min(0.88, a[0] + (Math.random() - 0.5) * 0.03));
+          p.tx = Math.max(0.14, Math.min(0.56, a[0] + (Math.random() - 0.5) * 0.03));
           p.ty = Math.max(0.72, Math.min(0.91, a[1] + (Math.random() - 0.5) * 0.018));
           p.moving = true;
         }
