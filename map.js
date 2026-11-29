@@ -29,7 +29,7 @@
       [0.36, 0.84], [0.46, 0.86], [0.54, 0.83], [0.28, 0.82], [0.52, 0.88]
     ],
     meet: [
-      [0.32, 0.74], [0.40, 0.73], [0.48, 0.74], [0.36, 0.76], [0.45, 0.76]
+      [0.27, 0.75], [0.51, 0.74], [0.35, 0.73], [0.44, 0.75], [0.56, 0.76]
     ]
   };
 
@@ -50,18 +50,18 @@
   var camTween = null;
   var bgRect = { x: 0, y: 0, w: 1600, h: 900 };
 
-  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=30';
-  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sheet-work.png?v=28';
-  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sheet-sit.png?v=28';
-  var seikaImgWalk = new Image(); seikaImgWalk.src = 'assets/avatars/seika-sheet-walk.png?v=28';
-  var seikaImgHinoki = new Image(); seikaImgHinoki.src = 'assets/avatars/seika-sheet-hinoki.png?v=28';
-  var aikaImgWork = new Image(); aikaImgWork.src = 'assets/avatars/aika-sprite-working.png?v=28';
-  var aikaImgRest = new Image(); aikaImgRest.src = 'assets/avatars/aika-sprite-resting.png?v=28';
-  var aikaImgPool = new Image(); aikaImgPool.src = 'assets/avatars/aika-sprite-pool.png?v=28';
-  var leikaImgWork = new Image(); leikaImgWork.src = 'assets/avatars/leika-sheet-work.png?v=28';
-  var leikaImgRest = new Image(); leikaImgRest.src = 'assets/avatars/leika-sheet-sit.png?v=28';
-  var leikaImgWalk = new Image(); leikaImgWalk.src = 'assets/avatars/leika-sheet-walk.png?v=28';
-  var leikaImgHinoki = new Image(); leikaImgHinoki.src = 'assets/avatars/leika-sheet-hinoki.png?v=28';
+  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=31';
+  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sheet-work.png?v=31';
+  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sheet-sit.png?v=31';
+  var seikaImgWalk = new Image(); seikaImgWalk.src = 'assets/avatars/seika-sheet-walk.png?v=31';
+  var seikaImgHinoki = new Image(); seikaImgHinoki.src = 'assets/avatars/seika-sheet-hinoki.png?v=31';
+  var aikaImgWork = new Image(); aikaImgWork.src = 'assets/avatars/aika-sprite-working.png?v=31';
+  var aikaImgRest = new Image(); aikaImgRest.src = 'assets/avatars/aika-sprite-resting.png?v=31';
+  var aikaImgPool = new Image(); aikaImgPool.src = 'assets/avatars/aika-sprite-pool.png?v=31';
+  var leikaImgWork = new Image(); leikaImgWork.src = 'assets/avatars/leika-sheet-work.png?v=31';
+  var leikaImgRest = new Image(); leikaImgRest.src = 'assets/avatars/leika-sheet-sit.png?v=31';
+  var leikaImgWalk = new Image(); leikaImgWalk.src = 'assets/avatars/leika-sheet-walk.png?v=31';
+  var leikaImgHinoki = new Image(); leikaImgHinoki.src = 'assets/avatars/leika-sheet-hinoki.png?v=31';
 
   function seikaLook(st) {
     var mode = seikaMode;
@@ -154,8 +154,8 @@
 
   function spaPos(p) {
     var st = p.status || 'idle';
-    if (p.id === 'aika' && (st === 'idle' || st === 'resting')) return { x: 0.785, y: 0.625, inWater: 'hinoki' };
-    if (p.id === 'reika' && (st === 'idle' || st === 'resting')) return { x: 0.875, y: 0.620, inWater: 'hinoki' };
+    if (p.id === 'aika' && (st === 'idle' || st === 'resting')) return { x: 0.785, y: 0.655, inWater: 'hinoki' };
+    if (p.id === 'reika' && (st === 'idle' || st === 'resting')) return { x: 0.875, y: 0.648, inWater: 'hinoki' };
     return null;
   }
 
@@ -178,38 +178,20 @@
   }
 
   function drawFireplaceFX(g2, t) {
-    var fp = P(0.102, 0.598);
+    var fp = P(0.058, 0.53);
     var sc = bgRect.w / 1408;
-    var pulse = 0.85 + Math.sin(t * 7.3) * 0.1 + Math.sin(t * 13.1) * 0.05;
+    var pulse = 0.85 + Math.sin(t * 6.5) * 0.1 + Math.sin(t * 11.7) * 0.05;
 
     g2.save();
     g2.globalCompositeOperation = 'lighter';
 
-    // 벽난로 내부 불꽃 광휘
-    var gr = g2.createRadialGradient(fp.x, fp.y, 4 * sc, fp.x, fp.y - 10 * sc, 130 * sc * pulse);
-    gr.addColorStop(0, 'rgba(255,190,90,0.42)');
-    gr.addColorStop(0.4, 'rgba(255,110,35,0.22)');
+    // 벽난로 내부 은은한 불빛 광휘만 유지 (가짜 삼각형 불꽃 제거)
+    var gr = g2.createRadialGradient(fp.x, fp.y, 4 * sc, fp.x, fp.y - 6 * sc, 125 * sc * pulse);
+    gr.addColorStop(0, 'rgba(255,180,80,0.30)');
+    gr.addColorStop(0.45, 'rgba(255,105,30,0.14)');
     gr.addColorStop(1, 'rgba(255,80,20,0)');
     g2.fillStyle = gr;
-    g2.beginPath(); g2.arc(fp.x, fp.y - 10 * sc, 130 * sc * pulse, 0, TAU); g2.fill();
-
-    // 일렁이는 불꽃 혀 4개
-    for (var i = 0; i < 4; i++) {
-      var fx = fp.x + (i - 1.5) * 16 * sc + Math.sin(t * (6 + i * 1.7) + i) * 3.5 * sc;
-      var fh = (26 + (i % 2) * 10 + Math.sin(t * (9 + i * 2.1)) * 7) * sc;
-      var fw = (8 + (i % 2) * 3) * sc;
-      var fg = g2.createLinearGradient(fx, fp.y + 8 * sc, fx, fp.y - fh);
-      fg.addColorStop(0, 'rgba(255,120,30,0.65)');
-      fg.addColorStop(0.55, 'rgba(255,195,70,0.55)');
-      fg.addColorStop(1, 'rgba(255,240,180,0)');
-      g2.fillStyle = fg;
-      g2.beginPath();
-      g2.moveTo(fx - fw, fp.y + 8 * sc);
-      g2.quadraticCurveTo(fx - fw * 0.4, fp.y - fh * 0.6, fx + Math.sin(t * 11 + i) * 3 * sc, fp.y - fh);
-      g2.quadraticCurveTo(fx + fw * 0.5, fp.y - fh * 0.5, fx + fw, fp.y + 8 * sc);
-      g2.closePath();
-      g2.fill();
-    }
+    g2.beginPath(); g2.arc(fp.x, fp.y - 6 * sc, 125 * sc * pulse, 0, TAU); g2.fill();
 
     // 히노키탕 은은한 김
     var stPos = P(0.84, 0.61);
@@ -247,7 +229,7 @@
 
   function charHeightPx(p) {
     var spa = spaPos(p);
-    if (spa) return bgRect.h * 0.140;
+    if (spa) return bgRect.h * 0.215;
     var depth = 0.86 + Math.max(0, p.y - 0.71) * 1.15;
     if (p.id === 'seika' && seikaLook(p.status) === 'rest' && !p.moving) {
       return bgRect.h * 0.33 * depth;
@@ -272,27 +254,27 @@
       return;
     }
     var sw = img.naturalWidth, sh = img.naturalHeight;
-    var y0 = isSpa ? 0.44 : 0.21;
-    var y1 = isSpa ? 0.78 : 0.37;
-    var freq = isMoving ? 5.4 : (isSpa ? 3.2 : 2.3);
-    var amp = (isMoving ? 0.015 : (isSpa ? 0.016 : 0.009)) * dh;
+    var y0 = isSpa ? 0.38 : 0.21;
+    var y1 = isSpa ? 0.72 : 0.37;
+    var freq = isMoving ? 5.2 : (isSpa ? 3.0 : 2.3);
+    var amp = (isMoving ? 0.014 : (isSpa ? 0.015 : 0.0085)) * dh;
     var phase = t * freq + seed;
-    var shift = (Math.sin(phase) + 0.35 * Math.sin(phase * 2.0 + 0.7)) * amp;
+    var shift = (Math.sin(phase) + 0.32 * Math.sin(phase * 2.0 + 0.7)) * amp;
 
-    // 상단 고정 (머리/어깨)
-    g2.drawImage(img, 0, 0, sw, sh * y0, dx, dy, dw, dh * y0);
-    // 가슴 밴드 탄력 스트립 (이음새 없이 종 모양 곡선)
-    var steps = 8;
+    // 상단 고정 (머리/어깨) - 1.5px 오버랩으로 경계선 제거
+    g2.drawImage(img, 0, 0, sw, sh * y0, dx, dy, dw, dh * y0 + 1.5);
+    // 가슴 밴드 40단계 초정밀 스트립 (가로 줄 없이 매끈한 탄력 곡선)
+    var steps = 40;
     for (var i = 0; i < steps; i++) {
       var u0 = i / steps, u1 = (i + 1) / steps;
       var sy0 = sh * (y0 + (y1 - y0) * u0);
       var sy1 = sh * (y0 + (y1 - y0) * u1);
       var dy0 = dy + dh * (y0 + (y1 - y0) * u0) + Math.sin(Math.PI * u0) * shift;
       var dy1 = dy + dh * (y0 + (y1 - y0) * u1) + Math.sin(Math.PI * u1) * shift;
-      g2.drawImage(img, 0, sy0, sw, Math.max(1, sy1 - sy0), dx, dy0, dw, Math.max(1, dy1 - dy0 + 0.6));
+      g2.drawImage(img, 0, sy0, sw, Math.max(1, sy1 - sy0), dx, dy0, dw, Math.max(1.5, dy1 - dy0 + 1.8));
     }
     // 하단 고정 (허리/치마/다리 — 소파나 바닥은 전혀 안 움직임)
-    g2.drawImage(img, 0, sh * y1, sw, sh * (1 - y1), dx, dy + dh * y1, dw, dh * (1 - y1));
+    g2.drawImage(img, 0, sh * y1, sw, sh * (1 - y1), dx, dy + dh * y1 - 1.0, dw, dh * (1 - y1) + 1.0);
   }
 
   function drawAgent(g2, a, t) {
@@ -464,7 +446,7 @@
         tag.innerHTML =
           '<span class="mring"><img src="' + (p.avatar || '') + '" alt="" /><i class="ring"></i></span>' +
           '<span class="mcard">' +
-          '  <span class="mtop"><b class="mname">' + p.name + '</b>' + (p.hero ? '<em class="mbadge">비서실 프로토타입</em>' : '') + '</span>' +
+          '  <span class="mtop"><b class="mname">' + p.name + '</b></span>' +
           '  <span class="mbot"><i class="mdot"></i><span class="mst">대기</span></span>' +
           '</span>';
       } else {
