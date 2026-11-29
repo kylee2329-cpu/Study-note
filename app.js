@@ -395,7 +395,7 @@
     var iw = vh * (2 / 3);            // 두 GIF 모두 2:3
     if (iw > vw) iw = vw;
     var side = (vw - iw) / 2;
-    var f = Math.min(90, side * 0.55);
+    var f = Math.min(210, side * 0.5);
     var mask = side < 24 ? '' : ('linear-gradient(90deg, transparent 0px, #000 ' + (side + f) + 'px, #000 ' + (vw - side - f) + 'px, transparent ' + vw + 'px)');
     ['bgA', 'bgB'].forEach(function (id) {
       var el = document.getElementById(id); if (!el) return;

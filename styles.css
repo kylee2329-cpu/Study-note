@@ -394,7 +394,13 @@ button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:trans
 @media (min-width:760px){
   /* 넓은 화면에서는 인물 전체가 보이도록 (배경은 블러 처리된 같은 그림이 채웁니다) */
   .bg-layer{object-fit:contain;object-position:50% 50%}
-  .bg-fill{filter:blur(46px) saturate(.85) brightness(.38);opacity:.95}
+  .bg-fill{filter:blur(56px) saturate(.8) brightness(.3);opacity:.95}
+  .bg-veil{
+    background:
+      linear-gradient(to bottom, rgba(6,5,5,.82) 0%, rgba(6,5,5,.18) 26%, rgba(6,5,5,.12) 52%, rgba(6,5,5,.78) 82%, rgba(6,5,5,.94) 100%),
+      radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 35%, rgba(0,0,0,.55) 100%),
+      linear-gradient(90deg, rgba(6,5,5,.62) 0%, rgba(6,5,5,.12) 20%, rgba(6,5,5,0) 32%, rgba(6,5,5,0) 68%, rgba(6,5,5,.12) 80%, rgba(6,5,5,.62) 100%);
+  }
   .rail{padding-bottom:12px}
   .agent{width:196px}
   .agent.hero{width:220px}
