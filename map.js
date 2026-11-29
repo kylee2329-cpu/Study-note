@@ -103,6 +103,7 @@
   var tagSig = '';
   var bounds = {};
   var ro = null;
+  var eventsBound = false;
 
   /* =========================================================
      좌표
@@ -1939,6 +1940,8 @@
      이벤트
      ========================================================= */
   function bindEvents() {
+    if (eventsBound) return;
+    eventsBound = true;
     var drag = null;
     canvas.addEventListener('pointerdown', function (e) {
       canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
@@ -2048,6 +2051,10 @@
       overlay = o.overlay;
       pinsEl = o.pins;
       g = canvas.getContext('2d');
+      // 재초기화(잠금 → 해제) 대비 상태 리셋
+      staticCv = null; people = {}; tags = {}; tagSig = '';
+      lastW = 0; lastH = 0; camTween = null; motionOn = true;
+      cam.zoom = 1; cam.panX = 0; cam.panY = 0;
       bindEvents();
       if (window.ResizeObserver) {
         ro = new ResizeObserver(function () { resize(); });
@@ -2103,7 +2110,8 @@
       window.removeEventListener('resize', resize);
       if (overlay) overlay.innerHTML = '';
       if (pinsEl) pinsEl.innerHTML = '';
-      people = {}; tags = {}; staticCv = null;
+      people = {}; tags = {}; staticCv = null; tagSig = '';
+      lastW = 0; lastH = 0;
     }
   };
 
