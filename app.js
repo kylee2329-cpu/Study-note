@@ -502,7 +502,7 @@
       var s = STATUS[st];
       html.push(
         '<button type="button" class="railcard' + (m.hero ? ' hero' : '') + '" data-id="' + m.id + '">' +
-        '<img class="rava" src="' + m.avatar + '" alt="" />' +
+        '<img class="rava" src="' + (m.id === 'seika' ? seikaAva() : m.avatar) + '" alt="" />' +
         '<span class="rmeta"><b>' + esc(nameOf(m.id)) + '</b>' +
         '<em class="rst" style="color:' + s.color + '"><i style="background:' + s.color + '"></i>' + s.label + ' · ' + esc(ROOMS[normRoom(live(m.id).room)] || '라운지') + '</em>' +
         '<span class="rtask">' + esc(taskOf(m.id)) + '</span></span>' +
@@ -525,7 +525,7 @@
     var working = seikaLook() === 'working';
     var line = taskOf('seika');
     host.innerHTML =
-      '<div class="sc-top"><span class="sc-ring"><img src="assets/avatars/seika.jpg" alt="" /></span>' +
+      '<div class="sc-top"><span class="sc-ring"><img src="' + seikaAva() + '" alt="" /></span>' +
       '<div><b>세이카</b><em>프로토타입</em></div></div>' +
       '<div class="sc-st" style="color:' + s.color + '"><i style="background:' + s.color + '"></i>' + s.label +
       (S.seikaMode === 'auto' ? '' : ' · 미리보기') + '</div>' +
@@ -774,6 +774,7 @@
     }
   }
 
+  function seikaAva() { return seikaLook() === 'working' ? 'assets/avatars/seika-working.jpg' : 'assets/avatars/seika-resting.jpg'; }
   function seikaLook() {
     var st = statusOf('seika');
     var mode = S.seikaMode;
@@ -795,7 +796,7 @@
       if (badge) badge.textContent = hero === 'working' ? '🌙 일하는 세이카' : '🕯 쉬는 세이카';
       img.alt = '세이카 ' + (hero === 'working' ? '작업' : '휴식') + ' 모션';
     }
-    if (S.map) S.map.setSeikaMode(S.seikaMode);
+    if (S.map) S.map.setSeikaMode(S.seikaMode); renderRail();
     renderSeikaCard();
   }
 

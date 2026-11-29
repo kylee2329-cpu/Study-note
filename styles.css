@@ -164,7 +164,7 @@ a { color: var(--gold); }
 .chip.btn { cursor: pointer; transition: .18s; }
 .chip.btn:hover { border-color: rgba(201, 162, 99, .4); color: var(--ink); }
 .chip.btn.on { color: #ffd8a2; border-color: rgba(255, 160, 80, .45); background: rgba(255, 140, 60, .12); }
-.chip.lock { color: #f0c9b4; border-color: rgba(201, 162, 99, .3); }
+.chip.lock { position: static; inset: auto; z-index: auto; display: inline-flex; padding: 0 10px; background: rgba(255, 240, 220, .035); color: #f0c9b4; border-color: rgba(201, 162, 99, .3); }
 .chip.lock:hover { background: rgba(180, 60, 40, .22); border-color: rgba(224, 120, 90, .5); color: #ffd9c9; }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 

@@ -1370,6 +1370,8 @@
   /* =========================================================
      캐릭터
      ========================================================= */
+  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-standee-working.jpg';
+  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-standee-resting.jpg';
   function seikaLook(st) {
     var mode = seikaMode;
     if (mode === 'auto') mode = (st === 'working' || st === 'meeting') ? 'working' : 'resting';
@@ -1412,6 +1414,44 @@
     g2.save();
     g2.translate(pt.x, pt.y - bob);
     g2.scale(s, s);
+
+    if (a.id === 'seika') {
+      var photo = outfit === 'work' ? seikaImgWork : seikaImgRest;
+      var pw = 0.98, ph = 1.38, px = -pw / 2, py = -ph - 0.04, rad = 0.14;
+      g2.save();
+      g2.shadowColor = outfit === 'work' ? 'rgba(120,165,255,0.45)' : 'rgba(255,180,95,0.55)';
+      g2.shadowBlur = 14;
+      g2.fillStyle = '#140c0a';
+      rr(g2, px, py, pw, ph, rad);
+      g2.restore();
+      if (photo.complete && photo.naturalWidth > 0) {
+        g2.save();
+        g2.beginPath();
+        if (g2.roundRect) g2.roundRect(px, py, pw, ph, rad);
+        else g2.rect(px, py, pw, ph);
+        g2.clip();
+        g2.drawImage(photo, px, py, pw, ph);
+        g2.restore();
+      }
+      g2.save();
+      g2.strokeStyle = outfit === 'work' ? 'rgba(130,180,255,.85)' : 'rgba(232,190,115,.9)';
+      g2.lineWidth = 0.045;
+      g2.beginPath();
+      if (g2.roundRect) g2.roundRect(px, py, pw, ph, rad);
+      else g2.rect(px, py, pw, ph);
+      g2.stroke();
+      g2.restore();
+      g2.restore();
+      var stc = (STATUS[st] || STATUS.idle).color;
+      g2.save();
+      g2.translate(pt.x, pt.y);
+      g2.scale(1, 0.42);
+      g2.strokeStyle = rgba(stc, 0.72);
+      g2.lineWidth = 1.5;
+      g2.beginPath(); g2.arc(0, 0, U(0.42), 0, TAU); g2.stroke();
+      g2.restore();
+      return;
+    }
     if (a.face < 0) g2.scale(-1, 1);
 
     var swing = a.moving ? Math.sin(a.phase * 9) : 0;
@@ -1815,6 +1855,11 @@
       if (card) {
         card.classList.toggle('resting', p.id === 'seika' && seikaLook(p.status) === 'rest');
         card.classList.toggle('working', p.id === 'seika' && seikaLook(p.status) === 'work');
+      }
+      if (p.id === 'seika') {
+        var avImg = o.tag.querySelector('.mring img');
+        var wantAv = seikaLook(p.status) === 'work' ? 'assets/avatars/seika-working.jpg' : 'assets/avatars/seika-resting.jpg';
+        if (avImg && avImg.getAttribute('src') !== wantAv) avImg.setAttribute('src', wantAv);
       }
       o.wrap.classList.toggle('is-offline', p.status === 'offline');
       var txt = p.bubble || '';
