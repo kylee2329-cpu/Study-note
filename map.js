@@ -20,23 +20,23 @@
     leika: { skin: '#f4d3bc', hair: '#291a20', style: 'bun',  suit: '#52487a', accent: '#ebe6fa' }
   };
 
-  // 정규화 좌표 (0..1, 0..1) — 배경 이미지 기준 바닥 영역
+  // 정규화 좌표 (0..1, 0..1) — 넓은 라운지·창가·풀사이드·히노키탕 동선
   var ANCHORS = {
     main: [
-      [0.24, 0.83], [0.35, 0.85], [0.46, 0.81], [0.54, 0.85], [0.30, 0.79], [0.41, 0.87]
+      [0.18, 0.85], [0.31, 0.78], [0.43, 0.86], [0.51, 0.76], [0.64, 0.91], [0.85, 0.88]
     ],
     work: [
-      [0.64, 0.84], [0.76, 0.86], [0.85, 0.82], [0.70, 0.80], [0.81, 0.88]
+      [0.54, 0.88], [0.68, 0.91], [0.84, 0.89], [0.46, 0.84], [0.76, 0.90]
     ],
     meet: [
-      [0.42, 0.73], [0.50, 0.72], [0.57, 0.74], [0.46, 0.75], [0.53, 0.75]
+      [0.34, 0.74], [0.44, 0.73], [0.52, 0.74], [0.39, 0.76], [0.48, 0.76]
     ]
   };
 
   var ROOMS = {
-    main: { label: '라운지', icon: '🔥', cx: 0.28, cy: 0.83 },
-    work: { label: '작업실', icon: '🗂', cx: 0.74, cy: 0.84 },
-    meet: { label: '창가',   icon: '🌃', cx: 0.50, cy: 0.73 }
+    main: { label: '라운지', icon: '🔥', cx: 0.22, cy: 0.86 },
+    work: { label: '풀 · 히노키', icon: '♨️', cx: 0.73, cy: 0.88 },
+    meet: { label: '비 오는 창가', icon: '🌧️', cx: 0.48, cy: 0.74 }
   };
 
   var opts = {};
@@ -50,11 +50,11 @@
   var camTween = null;
   var bgRect = { x: 0, y: 0, w: 1600, h: 900 };
 
-  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=19';
-  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sprite-working.png?v=19';
-  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sprite-resting.png?v=19';
-  var aikaImgWork = new Image(); aikaImgWork.src = 'assets/avatars/aika-sprite-working.png?v=19';
-  var aikaImgRest = new Image(); aikaImgRest.src = 'assets/avatars/aika-sprite-resting.png?v=19';
+  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=21';
+  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sprite-working.png?v=21';
+  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sprite-resting.png?v=21';
+  var aikaImgWork = new Image(); aikaImgWork.src = 'assets/avatars/aika-sprite-working.png?v=21';
+  var aikaImgRest = new Image(); aikaImgRest.src = 'assets/avatars/aika-sprite-resting.png?v=21';
 
   function seikaLook(st) {
     var mode = seikaMode;
@@ -159,7 +159,7 @@
   }
 
   function drawFireplaceFX(g2, t) {
-    var fp = P(0.088, 0.575);
+    var fp = P(0.102, 0.598);
     var sc = bgRect.w / 1408;
     var pulse = 0.85 + Math.sin(t * 7.3) * 0.1 + Math.sin(t * 13.1) * 0.05;
 
@@ -176,7 +176,7 @@
 
     // 일렁이는 불꽃 혀 4개
     for (var i = 0; i < 4; i++) {
-      var fx = fp.x + (i - 1.5) * 14 * sc + Math.sin(t * (6 + i * 1.7) + i) * 3.5 * sc;
+      var fx = fp.x + (i - 1.5) * 16 * sc + Math.sin(t * (6 + i * 1.7) + i) * 3.5 * sc;
       var fh = (26 + (i % 2) * 10 + Math.sin(t * (9 + i * 2.1)) * 7) * sc;
       var fw = (8 + (i % 2) * 3) * sc;
       var fg = g2.createLinearGradient(fx, fp.y + 8 * sc, fx, fp.y - fh);
@@ -192,18 +192,37 @@
       g2.fill();
     }
 
-    // 바닥에 비치는 난로 온기
-    var floorGlow = P(0.16, 0.85);
-    var fg2 = g2.createRadialGradient(floorGlow.x, floorGlow.y, 10 * sc, floorGlow.x, floorGlow.y, 210 * sc * pulse);
-    fg2.addColorStop(0, 'rgba(255,140,60,0.16)');
-    fg2.addColorStop(1, 'rgba(255,100,30,0)');
-    g2.fillStyle = fg2;
-    g2.save();
-    g2.translate(floorGlow.x, floorGlow.y);
-    g2.scale(1.4, 0.45);
-    g2.beginPath(); g2.arc(0, 0, 180 * sc * pulse, 0, TAU); g2.fill();
+    // 히노키탕 은은한 김
+    var stPos = P(0.84, 0.61);
+    for (var k = 0; k < 3; k++) {
+      var sx = stPos.x + (k - 1) * 32 * sc + Math.sin(t * 0.9 + k * 2) * 10 * sc;
+      var sy = stPos.y - ((t * 12 + k * 24) % 48) * sc;
+      var sa = Math.max(0, 0.14 * (1 - ((t * 12 + k * 24) % 48) / 48));
+      var sg = g2.createRadialGradient(sx, sy, 2 * sc, sx, sy, 34 * sc);
+      sg.addColorStop(0, 'rgba(255,235,215,' + sa.toFixed(3) + ')');
+      sg.addColorStop(1, 'rgba(255,235,215,0)');
+      g2.fillStyle = sg;
+      g2.beginPath(); g2.arc(sx, sy, 34 * sc, 0, TAU); g2.fill();
+    }
+
     g2.restore();
 
+    // 창밖 잔잔한 빗줄기
+    var w0 = P(0.30, 0.23), w1 = P(0.855, 0.64);
+    g2.save();
+    g2.beginPath();
+    g2.rect(w0.x, w0.y, w1.x - w0.x, w1.y - w0.y);
+    g2.clip();
+    g2.strokeStyle = 'rgba(195,215,245,0.22)';
+    g2.lineWidth = Math.max(0.8, 1.1 * sc);
+    for (var r = 0; r < 55; r++) {
+      var rx = w0.x + (((r * 73.1 + t * 28) % 100) / 100) * (w1.x - w0.x);
+      var ry = w0.y + (((r * 37.7 + t * 185) % 100) / 100) * (w1.y - w0.y);
+      g2.beginPath();
+      g2.moveTo(rx, ry);
+      g2.lineTo(rx - 3.5 * sc, ry + 15 * sc);
+      g2.stroke();
+    }
     g2.restore();
   }
 
@@ -419,14 +438,28 @@
     var now = performance.now();
     if (now - lastLayout < 33) return;
     lastLayout = now;
-    Object.keys(tags).forEach(function (id) {
+    var placed = [];
+    var keys = Object.keys(tags);
+    keys.sort(function (a, b) { return (people[b] ? people[b].y : 0) - (people[a] ? people[a].y : 0); });
+    keys.forEach(function (id) {
       var p = people[id], o = tags[id];
       if (!p || !o) return;
       var pt = P(p.x, p.y);
       var ch = charHeightPx(p);
-      var headY = pt.y - ch - 10;
+      var headY = pt.y - ch - 12;
       var sx = pt.x * cam.zoom + cam.panX;
       var sy = headY * cam.zoom + cam.panY;
+      var tw = (p.hero || p.id === 'aika') ? 156 : 106;
+      var th = (p.hero || p.id === 'aika') ? 46 : 28;
+      for (var pass = 0; pass < 3; pass++) {
+        for (var k = 0; k < placed.length; k++) {
+          var r = placed[k];
+          if (sx - tw * 0.5 < r.x + r.w && sx + tw * 0.5 > r.x && sy - th < r.y + r.h && sy > r.y) {
+            sy = r.y - 6;
+          }
+        }
+      }
+      placed.push({ x: sx - tw * 0.5, y: sy - th, w: tw, h: th });
       o.wrap.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px)';
       o.wrap.style.zIndex = (1000 + Math.round(p.y * 100)).toString();
       var bw = o.w || 170;
@@ -489,8 +522,8 @@
         p.nextWander -= dt;
         if (p.nextWander <= 0) {
           var a = anchorFor(p.room || 'main', p.slot);
-          p.tx = Math.max(0.14, Math.min(0.88, a[0] + (Math.random() - 0.5) * 0.06));
-          p.ty = Math.max(0.72, Math.min(0.88, a[1] + (Math.random() - 0.5) * 0.03));
+          p.tx = Math.max(0.14, Math.min(0.88, a[0] + (Math.random() - 0.5) * 0.03));
+          p.ty = Math.max(0.72, Math.min(0.91, a[1] + (Math.random() - 0.5) * 0.018));
           p.moving = true;
         }
       }
