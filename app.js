@@ -438,7 +438,6 @@
       var st = agentStatus(meta.id);
       var label = STATUS[st].label;
       var task = live.task || (meta.hero ? '지금은 조용히 쉬고 있어요' : '상태를 기다리는 중');
-      var fresh = live.updatedAt && (Date.now() - live.updatedAt < 30 * 60000);
       html.push(
         '<article class="agent' + (meta.hero ? ' hero' : '') + '" data-live="' + (S.agents[meta.id] ? '1' : '0') + '"' +
         ' data-status="' + st + '" data-motion="' + (meta.motion ? '1' : '0') + '"' +
