@@ -1792,6 +1792,9 @@
     var cnt = Object.keys(showBubbles).length;
     ranked.forEach(function (id) { if (cnt < 4 && !showBubbles[id]) { showBubbles[id] = 1; cnt++; } });
     if (hoverId && people[hoverId]) showBubbles[hoverId] = 1;
+    ids.forEach(function (id) {
+      if (people[id].hero && hoverId !== id) showBubbles[id] = 0;
+    });
     Object.keys(tags).forEach(function (id) {
       var p = people[id], o = tags[id];
       if (!p || !o) return;
@@ -1825,6 +1828,7 @@
     var now = performance.now();
     if (now - lastLayout < 33) return;
     lastLayout = now;
+    var nodes = [];
     var placed = [];
     Object.keys(tags).forEach(function (id) {
       var p = people[id], o = tags[id];
@@ -1834,17 +1838,36 @@
       var sy = head.y * cam.zoom + cam.panY;
       o.wrap.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px)';
       o.wrap.style.zIndex = (1000 + Math.round((p.x + p.y) * 10)).toString();
-      // 말풍선 위치
+      nodes.push({ id: id, o: o, sx: sx, sy: sy });
+      // 이름표 영역은 말풍선이 피하도록
+      placed.push({
+        x: sx - (p.hero ? 88 : 50),
+        y: sy - (p.hero ? 62 : 30),
+        w: p.hero ? 176 : 100,
+        h: p.hero ? 62 : 30,
+        tag: true
+      });
+    });
+    nodes.forEach(function (n) {
+      var p = people[n.id], o = n.o;
       var bw = o.w, bh = o.hero ? 30 : 26;
-      var bx = sx - bw / 2, by = sy - (o.hero ? 86 : 40) - bh;
-      if (by < 6) by = sy + 8;
+      var bx = n.sx - bw / 2, by = n.sy - (o.hero ? 86 : 40) - bh;
+      if (by < 6) by = n.sy + 8;
       var vis = o.bub.classList.contains('on');
       if (vis) {
-        for (var k = 0; k < placed.length; k++) {
-          var r = placed[k];
-          if (bx < r.x + r.w && bx + bw > r.x && by < r.y + r.h && by + bh > r.y) {
-            by = r.y - bh - 6;
-            if (by < 4) by = r.y + r.h + 6;
+        for (var pass = 0; pass < 2; pass++) {
+          for (var k = 0; k < placed.length; k++) {
+            var r = placed[k];
+            if (bx < r.x + r.w && bx + bw > r.x && by < r.y + r.h && by + bh > r.y) {
+              if (r.tag) {
+                if (n.sx > r.x + r.w * 0.5) bx = r.x + r.w + 6;
+                else bx = r.x - bw - 6;
+                by = Math.max(4, n.sy - (o.hero ? 60 : 34) - bh);
+              } else {
+                by = r.y - bh - 6;
+                if (by < 4) by = r.y + r.h + 6;
+              }
+            }
           }
         }
       }
