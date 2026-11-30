@@ -50,8 +50,8 @@
   var camTween = null;
   var bgRect = { x: 0, y: 0, w: 1600, h: 900 };
 
-  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=35';
-  function loadImg(src) { var im = new Image(); im.src = src + '?v=35'; return im; }
+  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=36';
+  function loadImg(src) { var im = new Image(); im.src = src + '?v=36'; return im; }
   var SPRITES = {
     seika: {
       work: loadImg('assets/avatars/seika-sheet-work.png'),
@@ -265,10 +265,10 @@
 
   function charHeightPx(p) {
     var spa = spaPos(p);
-    if (spa) return spa.inWater === 'bed' ? bgRect.h * 0.165 : bgRect.h * 0.215;
+    if (spa) return spa.inWater === 'bed' ? bgRect.h * 0.145 : bgRect.h * 0.155;
     var depth = 0.86 + Math.max(0, p.y - 0.71) * 1.15;
     if (p.id === 'seika' && seikaLook(p.status) === 'rest' && !p.moving) {
-      return bgRect.h * 0.33 * depth;
+      return bgRect.h * 0.34 * depth;
     }
     return bgRect.h * 0.40 * depth;
   }
@@ -290,24 +290,31 @@
       return;
     }
     var sw = img.naturalWidth, sh = img.naturalHeight;
-    var y0 = isSpa ? 0.38 : 0.21;
-    var y1 = isSpa ? 0.72 : 0.37;
-    var freq = isMoving ? 5.2 : (isSpa ? 3.0 : 2.3);
-    var amp = (isMoving ? 0.014 : (isSpa ? 0.015 : 0.0085)) * dh;
+    // 어깨(0~0.245)는 완전 고정, 가슴 라인만 타겟팅
+    var y0 = isSpa ? 0.56 : 0.248;
+    var y1 = isSpa ? 0.86 : 0.352;
+    var freq = isMoving ? 5.6 : (isSpa ? 3.2 : 2.6);
+    var amp = (isMoving ? 0.015 : (isSpa ? 0.018 : 0.010)) * dh;
     var phase = t * freq + seed;
-    var shift = (Math.sin(phase) + 0.32 * Math.sin(phase * 2.0 + 0.7)) * amp;
+    // 중력 방향으로 아래로 출렁이다가 탄력 있게 복원 (양수 = 아래쪽 처짐 강조)
+    var wave = Math.sin(phase) * 0.7 + Math.sin(phase * 2.0 + 0.6) * 0.3;
+    var shift = wave * amp;
 
-    // 상단 고정 (머리/어깨) - 1.5px 오버랩으로 경계선 제거
+    // 상단 고정 (머리/어깨 — 전혀 안 움직임)
     g2.drawImage(img, 0, 0, sw, sh * y0, dx, dy, dw, dh * y0 + 1.5);
-    // 가슴 밴드 40단계 초정밀 스트립 (가로 줄 없이 매끈한 탄력 곡선)
+    // 가슴 밴드 40단계 초정밀 스트립
     var steps = 40;
     for (var i = 0; i < steps; i++) {
       var u0 = i / steps, u1 = (i + 1) / steps;
       var sy0 = sh * (y0 + (y1 - y0) * u0);
       var sy1 = sh * (y0 + (y1 - y0) * u1);
-      var dy0 = dy + dh * (y0 + (y1 - y0) * u0) + Math.sin(Math.PI * u0) * shift;
-      var dy1 = dy + dh * (y0 + (y1 - y0) * u1) + Math.sin(Math.PI * u1) * shift;
-      g2.drawImage(img, 0, sy0, sw, Math.max(1, sy1 - sy0), dx, dy0, dw, Math.max(1.5, dy1 - dy0 + 1.8));
+      var env0 = Math.sin(Math.PI * u0);
+      var env1 = Math.sin(Math.PI * u1);
+      var dy0 = dy + dh * (y0 + (y1 - y0) * u0) + env0 * shift;
+      var dy1 = dy + dh * (y0 + (y1 - y0) * u1) + env1 * shift;
+      // 미세한 수평 탄력 팽창
+      var wx = env0 * (wave * 0.008 * dw);
+      g2.drawImage(img, 0, sy0, sw, Math.max(1, sy1 - sy0), dx - wx * 0.5, dy0, dw + wx, Math.max(1.5, dy1 - dy0 + 1.8));
     }
     // 하단 고정 (허리/치마/다리 — 소파나 바닥은 전혀 안 움직임)
     g2.drawImage(img, 0, sh * y1, sw, sh * (1 - y1), dx, dy + dh * y1 - 1.0, dw, dh * (1 - y1) + 1.0);
@@ -531,13 +538,13 @@
       if (ring) ring.style.borderColor = stInfo.color;
       if (id === 'seika') {
         var avImg = o.tag.querySelector('.mring img');
-        var wantAv = (seikaLook(p.status) === 'work' ? 'assets/avatars/seika-working.jpg' : 'assets/avatars/seika-resting.jpg') + '?v=35';
+        var wantAv = (seikaLook(p.status) === 'work' ? 'assets/avatars/seika-working.jpg' : 'assets/avatars/seika-resting.jpg') + '?v=36';
         if (avImg && avImg.getAttribute('src') !== wantAv) avImg.setAttribute('src', wantAv);
       } else if (SPRITES[id]) {
         var avImgA = o.tag.querySelector('.mring img');
         var isWorkA = (p.status === 'working' || p.status === 'meeting');
         var prefix = id === 'reika' ? 'leika' : id;
-        var wantAvA = 'assets/avatars/' + prefix + (isWorkA ? '-working.jpg' : '-resting.jpg') + '?v=35';
+        var wantAvA = 'assets/avatars/' + prefix + (isWorkA ? '-working.jpg' : '-resting.jpg') + '?v=36';
         if (avImgA && avImgA.getAttribute('src') !== wantAvA) avImgA.setAttribute('src', wantAvA);
       }
       o.wrap.classList.toggle('is-offline', st === 'offline');
