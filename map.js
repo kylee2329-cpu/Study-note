@@ -23,7 +23,7 @@
   // 정규화 좌표 (0..1, 0..1) — 넓은 라운지·창가·1.5배 히노키탕
   var ANCHORS = {
     main: [
-      [0.145, 0.79], [0.30, 0.78], [0.40, 0.86], [0.48, 0.77], [0.56, 0.88], [0.53, 0.83]
+      [0.145, 0.79], [0.28, 0.78], [0.225, 0.79], [0.46, 0.77], [0.55, 0.86], [0.51, 0.82]
     ],
     work: [
       [0.36, 0.84], [0.46, 0.86], [0.54, 0.83], [0.28, 0.82], [0.52, 0.88]
@@ -50,8 +50,8 @@
   var camTween = null;
   var bgRect = { x: 0, y: 0, w: 1600, h: 900 };
 
-  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=33';
-  function loadImg(src) { var im = new Image(); im.src = src + '?v=33'; return im; }
+  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=34';
+  function loadImg(src) { var im = new Image(); im.src = src + '?v=34'; return im; }
   var SPRITES = {
     seika: {
       work: loadImg('assets/avatars/seika-sheet-work.png'),
@@ -182,9 +182,9 @@
 
   function spaPos(p) {
     var st = p.status || 'idle';
-    if (p.id === 'aika' && (st === 'idle' || st === 'resting')) return { x: 0.785, y: 0.655, inWater: 'hinoki' };
-    if (p.id === 'reika' && (st === 'idle' || st === 'resting')) return { x: 0.875, y: 0.648, inWater: 'hinoki' };
-    if (p.id === 'peika' && (st === 'idle' || st === 'resting')) return { x: 0.725, y: 0.658, inWater: 'hinoki' };
+    if (p.id === 'peika' && (st === 'idle' || st === 'resting')) return { x: 0.755, y: 0.655, inWater: 'hinoki' };
+    if (p.id === 'aika' && (st === 'idle' || st === 'resting')) return { x: 0.825, y: 0.655, inWater: 'hinoki' };
+    if (p.id === 'reika' && (st === 'idle' || st === 'resting')) return { x: 0.895, y: 0.648, inWater: 'hinoki' };
     return null;
   }
 
