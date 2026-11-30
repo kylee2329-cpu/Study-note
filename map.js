@@ -50,44 +50,50 @@
   var camTween = null;
   var bgRect = { x: 0, y: 0, w: 1600, h: 900 };
 
-  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=34';
-  function loadImg(src) { var im = new Image(); im.src = src + '?v=34'; return im; }
+  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=35';
+  function loadImg(src) { var im = new Image(); im.src = src + '?v=35'; return im; }
   var SPRITES = {
     seika: {
       work: loadImg('assets/avatars/seika-sheet-work.png'),
       rest: loadImg('assets/avatars/seika-sheet-sit.png'),
       walk: loadImg('assets/avatars/seika-sheet-walk.png'),
-      hinoki: loadImg('assets/avatars/seika-sheet-hinoki.png')
+      hinoki: loadImg('assets/avatars/seika-sheet-hinoki.png'),
+      lie: loadImg('assets/avatars/seika-sheet-lie.png')
     },
     aika: {
       work: loadImg('assets/avatars/aika-sprite-working.png'),
       rest: loadImg('assets/avatars/aika-sprite-resting.png'),
       walk: loadImg('assets/avatars/aika-sprite-working.png'),
-      hinoki: loadImg('assets/avatars/aika-sprite-pool.png')
+      hinoki: loadImg('assets/avatars/aika-sprite-pool.png'),
+      lie: loadImg('assets/avatars/aika-sprite-resting.png')
     },
     reika: {
       work: loadImg('assets/avatars/leika-sheet-work.png'),
       rest: loadImg('assets/avatars/leika-sheet-sit.png'),
       walk: loadImg('assets/avatars/leika-sheet-walk.png'),
-      hinoki: loadImg('assets/avatars/leika-sheet-hinoki.png')
+      hinoki: loadImg('assets/avatars/leika-sheet-hinoki.png'),
+      lie: loadImg('assets/avatars/leika-sheet-lie.png')
     },
     cloie: {
       work: loadImg('assets/avatars/cloie-sheet-work.png'),
       rest: loadImg('assets/avatars/cloie-sheet-sit.png'),
       walk: loadImg('assets/avatars/cloie-sheet-walk.png'),
-      hinoki: loadImg('assets/avatars/cloie-sheet-hinoki.png')
+      hinoki: loadImg('assets/avatars/cloie-sheet-hinoki.png'),
+      lie: loadImg('assets/avatars/cloie-sheet-lie.png')
     },
     peika: {
       work: loadImg('assets/avatars/peika-sheet-work.png'),
       rest: loadImg('assets/avatars/peika-sheet-sit.png'),
       walk: loadImg('assets/avatars/peika-sheet-walk.png'),
-      hinoki: loadImg('assets/avatars/peika-sheet-hinoki.png')
+      hinoki: loadImg('assets/avatars/peika-sheet-hinoki.png'),
+      lie: loadImg('assets/avatars/peika-sheet-lie.png')
     },
     kyle: {
       work: loadImg('assets/avatars/kyle-sheet-work.png'),
       rest: loadImg('assets/avatars/kyle-sheet-sit.png'),
       walk: loadImg('assets/avatars/kyle-sheet-walk.png'),
-      hinoki: loadImg('assets/avatars/kyle-sheet-hinoki.png')
+      hinoki: loadImg('assets/avatars/kyle-sheet-hinoki.png'),
+      lie: loadImg('assets/avatars/kyle-sheet-lie.png')
     }
   };
 
@@ -185,6 +191,7 @@
     if (p.id === 'peika' && (st === 'idle' || st === 'resting')) return { x: 0.755, y: 0.655, inWater: 'hinoki' };
     if (p.id === 'aika' && (st === 'idle' || st === 'resting')) return { x: 0.825, y: 0.655, inWater: 'hinoki' };
     if (p.id === 'reika' && (st === 'idle' || st === 'resting')) return { x: 0.895, y: 0.648, inWater: 'hinoki' };
+    if (p.id === 'cloie' && (st === 'idle' || st === 'resting')) return { x: 0.435, y: 0.605, inWater: 'bed' };
     return null;
   }
 
@@ -258,7 +265,7 @@
 
   function charHeightPx(p) {
     var spa = spaPos(p);
-    if (spa) return bgRect.h * 0.215;
+    if (spa) return spa.inWater === 'bed' ? bgRect.h * 0.165 : bgRect.h * 0.215;
     var depth = 0.86 + Math.max(0, p.y - 0.71) * 1.15;
     if (p.id === 'seika' && seikaLook(p.status) === 'rest' && !p.moving) {
       return bgRect.h * 0.33 * depth;
@@ -316,6 +323,21 @@
 
     if (spa) {
       var spSet = SPRITES[a.id] || SPRITES.aika;
+      if (spa.inWater === 'bed') {
+        var imgBed = spSet.lie || spSet.rest;
+        g2.save();
+        g2.translate(pt.x, pt.y);
+        g2.scale(-1, 1);
+        if (imgBed.complete && imgBed.naturalWidth > 0) {
+          var pwB = ch * (imgBed.naturalWidth / imgBed.naturalHeight);
+          g2.shadowColor = 'rgba(0,0,0,0.45)';
+          g2.shadowBlur = 10;
+          g2.shadowOffsetY = 3;
+          g2.drawImage(imgBed, -pwB * 0.5, -ch, pwB, ch);
+        }
+        g2.restore();
+        return;
+      }
       var imgSpa = spSet.hinoki;
       var bobSpa = Math.sin(t * 1.8 + a.seed) * ch * 0.016;
       g2.save();
@@ -509,13 +531,13 @@
       if (ring) ring.style.borderColor = stInfo.color;
       if (id === 'seika') {
         var avImg = o.tag.querySelector('.mring img');
-        var wantAv = seikaLook(p.status) === 'work' ? 'assets/avatars/seika-working.jpg' : 'assets/avatars/seika-resting.jpg';
+        var wantAv = (seikaLook(p.status) === 'work' ? 'assets/avatars/seika-working.jpg' : 'assets/avatars/seika-resting.jpg') + '?v=35';
         if (avImg && avImg.getAttribute('src') !== wantAv) avImg.setAttribute('src', wantAv);
       } else if (SPRITES[id]) {
         var avImgA = o.tag.querySelector('.mring img');
         var isWorkA = (p.status === 'working' || p.status === 'meeting');
         var prefix = id === 'reika' ? 'leika' : id;
-        var wantAvA = isWorkA ? ('assets/avatars/' + prefix + '-working.jpg') : ('assets/avatars/' + prefix + '-resting.jpg');
+        var wantAvA = 'assets/avatars/' + prefix + (isWorkA ? '-working.jpg' : '-resting.jpg') + '?v=35';
         if (avImgA && avImgA.getAttribute('src') !== wantAvA) avImgA.setAttribute('src', wantAvA);
       }
       o.wrap.classList.toggle('is-offline', st === 'offline');
