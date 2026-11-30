@@ -50,18 +50,46 @@
   var camTween = null;
   var bgRect = { x: 0, y: 0, w: 1600, h: 900 };
 
-  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=32';
-  var seikaImgWork = new Image(); seikaImgWork.src = 'assets/avatars/seika-sheet-work.png?v=32';
-  var seikaImgRest = new Image(); seikaImgRest.src = 'assets/avatars/seika-sheet-sit.png?v=32';
-  var seikaImgWalk = new Image(); seikaImgWalk.src = 'assets/avatars/seika-sheet-walk.png?v=32';
-  var seikaImgHinoki = new Image(); seikaImgHinoki.src = 'assets/avatars/seika-sheet-hinoki.png?v=32';
-  var aikaImgWork = new Image(); aikaImgWork.src = 'assets/avatars/aika-sprite-working.png?v=32';
-  var aikaImgRest = new Image(); aikaImgRest.src = 'assets/avatars/aika-sprite-resting.png?v=32';
-  var aikaImgPool = new Image(); aikaImgPool.src = 'assets/avatars/aika-sprite-pool.png?v=32';
-  var leikaImgWork = new Image(); leikaImgWork.src = 'assets/avatars/leika-sheet-work.png?v=32';
-  var leikaImgRest = new Image(); leikaImgRest.src = 'assets/avatars/leika-sheet-sit.png?v=32';
-  var leikaImgWalk = new Image(); leikaImgWalk.src = 'assets/avatars/leika-sheet-walk.png?v=32';
-  var leikaImgHinoki = new Image(); leikaImgHinoki.src = 'assets/avatars/leika-sheet-hinoki.png?v=32';
+  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=33';
+  function loadImg(src) { var im = new Image(); im.src = src + '?v=33'; return im; }
+  var SPRITES = {
+    seika: {
+      work: loadImg('assets/avatars/seika-sheet-work.png'),
+      rest: loadImg('assets/avatars/seika-sheet-sit.png'),
+      walk: loadImg('assets/avatars/seika-sheet-walk.png'),
+      hinoki: loadImg('assets/avatars/seika-sheet-hinoki.png')
+    },
+    aika: {
+      work: loadImg('assets/avatars/aika-sprite-working.png'),
+      rest: loadImg('assets/avatars/aika-sprite-resting.png'),
+      walk: loadImg('assets/avatars/aika-sprite-working.png'),
+      hinoki: loadImg('assets/avatars/aika-sprite-pool.png')
+    },
+    reika: {
+      work: loadImg('assets/avatars/leika-sheet-work.png'),
+      rest: loadImg('assets/avatars/leika-sheet-sit.png'),
+      walk: loadImg('assets/avatars/leika-sheet-walk.png'),
+      hinoki: loadImg('assets/avatars/leika-sheet-hinoki.png')
+    },
+    cloie: {
+      work: loadImg('assets/avatars/cloie-sheet-work.png'),
+      rest: loadImg('assets/avatars/cloie-sheet-sit.png'),
+      walk: loadImg('assets/avatars/cloie-sheet-walk.png'),
+      hinoki: loadImg('assets/avatars/cloie-sheet-hinoki.png')
+    },
+    peika: {
+      work: loadImg('assets/avatars/peika-sheet-work.png'),
+      rest: loadImg('assets/avatars/peika-sheet-sit.png'),
+      walk: loadImg('assets/avatars/peika-sheet-walk.png'),
+      hinoki: loadImg('assets/avatars/peika-sheet-hinoki.png')
+    },
+    kyle: {
+      work: loadImg('assets/avatars/kyle-sheet-work.png'),
+      rest: loadImg('assets/avatars/kyle-sheet-sit.png'),
+      walk: loadImg('assets/avatars/kyle-sheet-walk.png'),
+      hinoki: loadImg('assets/avatars/kyle-sheet-hinoki.png')
+    }
+  };
 
   function seikaLook(st) {
     var mode = seikaMode;
@@ -156,6 +184,7 @@
     var st = p.status || 'idle';
     if (p.id === 'aika' && (st === 'idle' || st === 'resting')) return { x: 0.785, y: 0.655, inWater: 'hinoki' };
     if (p.id === 'reika' && (st === 'idle' || st === 'resting')) return { x: 0.875, y: 0.648, inWater: 'hinoki' };
+    if (p.id === 'peika' && (st === 'idle' || st === 'resting')) return { x: 0.725, y: 0.658, inWater: 'hinoki' };
     return null;
   }
 
@@ -286,7 +315,8 @@
     var stc = (STATUS[st] || STATUS.idle).color;
 
     if (spa) {
-      var imgSpa = spa.inWater === 'pool' || a.id === 'aika' ? aikaImgPool : leikaImgHinoki;
+      var spSet = SPRITES[a.id] || SPRITES.aika;
+      var imgSpa = spSet.hinoki;
       var bobSpa = Math.sin(t * 1.8 + a.seed) * ch * 0.016;
       g2.save();
       g2.translate(pt.x, pt.y + bobSpa);
@@ -333,13 +363,10 @@
     if (a.moving) bob = Math.abs(Math.sin(a.phase * 9)) * ch * 0.025;
     else if (motionOn) bob = (Math.sin(t * 1.6 + a.seed) * 0.5 + 0.5) * ch * 0.008;
 
-    if (a.id === 'seika' || a.id === 'aika' || a.id === 'reika') {
+    if (SPRITES[a.id]) {
       var isWork = a.id === 'seika' ? (seikaLook(st) === 'work') : (st === 'working' || st === 'meeting');
-      var photo = a.id === 'seika'
-        ? (a.moving ? seikaImgWalk : (isWork ? seikaImgWork : seikaImgRest))
-        : (a.id === 'aika'
-          ? (isWork ? aikaImgWork : aikaImgRest)
-          : (a.moving ? leikaImgWalk : leikaImgWork));
+      var set = SPRITES[a.id];
+      var photo = a.moving ? set.walk : (isWork ? set.work : set.rest);
       g2.save();
       g2.translate(pt.x, pt.y - bob);
       if (a.face < 0) g2.scale(-1, 1);
@@ -442,7 +469,7 @@
       var tag = document.createElement('button');
       tag.type = 'button';
       tag.className = 'mtag';
-      if (p.hero || p.id === 'aika' || p.id === 'reika') {
+      if (SPRITES[p.id]) {
         tag.innerHTML =
           '<span class="mring"><img src="' + (p.avatar || '') + '" alt="" /><i class="ring"></i></span>' +
           '<span class="mcard">' +
@@ -484,7 +511,7 @@
         var avImg = o.tag.querySelector('.mring img');
         var wantAv = seikaLook(p.status) === 'work' ? 'assets/avatars/seika-working.jpg' : 'assets/avatars/seika-resting.jpg';
         if (avImg && avImg.getAttribute('src') !== wantAv) avImg.setAttribute('src', wantAv);
-      } else if (id === 'aika' || id === 'reika') {
+      } else if (SPRITES[id]) {
         var avImgA = o.tag.querySelector('.mring img');
         var isWorkA = (p.status === 'working' || p.status === 'meeting');
         var prefix = id === 'reika' ? 'leika' : id;
