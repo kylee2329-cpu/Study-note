@@ -50,8 +50,8 @@
   var camTween = null;
   var bgRect = { x: 0, y: 0, w: 1600, h: 900 };
 
-  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=36';
-  function loadImg(src) { var im = new Image(); im.src = src + '?v=36'; return im; }
+  var bgImg = new Image(); bgImg.src = 'assets/lounge-2d-bg.png?v=37';
+  function loadImg(src) { var im = new Image(); im.src = src + '?v=37'; return im; }
   var SPRITES = {
     seika: {
       work: loadImg('assets/avatars/seika-sheet-work.png'),
@@ -290,34 +290,35 @@
       return;
     }
     var sw = img.naturalWidth, sh = img.naturalHeight;
-    // 어깨(0~0.245)는 완전 고정, 가슴 라인만 타겟팅
     var y0 = isSpa ? 0.56 : 0.248;
     var y1 = isSpa ? 0.86 : 0.352;
     var freq = isMoving ? 5.6 : (isSpa ? 3.2 : 2.6);
-    var amp = (isMoving ? 0.015 : (isSpa ? 0.018 : 0.010)) * dh;
+    var amp = (isMoving ? 0.014 : (isSpa ? 0.016 : 0.009)) * dh;
     var phase = t * freq + seed;
-    // 중력 방향으로 아래로 출렁이다가 탄력 있게 복원 (양수 = 아래쪽 처짐 강조)
     var wave = Math.sin(phase) * 0.7 + Math.sin(phase * 2.0 + 0.6) * 0.3;
     var shift = wave * amp;
 
-    // 상단 고정 (머리/어깨 — 전혀 안 움직임)
-    g2.drawImage(img, 0, 0, sw, sh * y0, dx, dy, dw, dh * y0 + 1.5);
-    // 가슴 밴드 40단계 초정밀 스트립
-    var steps = 40;
+    // 겹침(+1.8px)이 반투명 경계를 두 번 그려 가로줄을 만들므로 정확히 0.3px 이내로 밀착
+    var py0 = Math.round(dy + dh * y0);
+    var py1 = Math.round(dy + dh * y1);
+    var syCut0 = sh * y0;
+    var syCut1 = sh * y1;
+
+    g2.drawImage(img, 0, 0, sw, syCut0, dx, dy, dw, py0 - dy + 0.4);
+    var steps = 48;
+    var prevDy = py0;
     for (var i = 0; i < steps; i++) {
       var u0 = i / steps, u1 = (i + 1) / steps;
-      var sy0 = sh * (y0 + (y1 - y0) * u0);
-      var sy1 = sh * (y0 + (y1 - y0) * u1);
-      var env0 = Math.sin(Math.PI * u0);
-      var env1 = Math.sin(Math.PI * u1);
-      var dy0 = dy + dh * (y0 + (y1 - y0) * u0) + env0 * shift;
-      var dy1 = dy + dh * (y0 + (y1 - y0) * u1) + env1 * shift;
-      // 미세한 수평 탄력 팽창
-      var wx = env0 * (wave * 0.008 * dw);
-      g2.drawImage(img, 0, sy0, sw, Math.max(1, sy1 - sy0), dx - wx * 0.5, dy0, dw + wx, Math.max(1.5, dy1 - dy0 + 1.8));
+      var sy0 = syCut0 + (syCut1 - syCut0) * u0;
+      var sy1 = syCut0 + (syCut1 - syCut0) * u1;
+      var nextDy = (i === steps - 1)
+        ? py1
+        : (dy + dh * (y0 + (y1 - y0) * u1) + Math.sin(Math.PI * u1) * shift);
+      var hOut = Math.max(0.5, nextDy - prevDy + 0.35);
+      g2.drawImage(img, 0, sy0, sw, Math.max(0.5, sy1 - sy0), dx, prevDy, dw, hOut);
+      prevDy = nextDy;
     }
-    // 하단 고정 (허리/치마/다리 — 소파나 바닥은 전혀 안 움직임)
-    g2.drawImage(img, 0, sh * y1, sw, sh * (1 - y1), dx, dy + dh * y1 - 1.0, dw, dh * (1 - y1) + 1.0);
+    g2.drawImage(img, 0, syCut1, sw, sh - syCut1, dx, py1 - 0.3, dw, dy + dh - py1 + 0.3);
   }
 
   function drawAgent(g2, a, t) {
@@ -538,13 +539,13 @@
       if (ring) ring.style.borderColor = stInfo.color;
       if (id === 'seika') {
         var avImg = o.tag.querySelector('.mring img');
-        var wantAv = (seikaLook(p.status) === 'work' ? 'assets/avatars/seika-working.jpg' : 'assets/avatars/seika-resting.jpg') + '?v=36';
+        var wantAv = (seikaLook(p.status) === 'work' ? 'assets/avatars/seika-working.jpg' : 'assets/avatars/seika-resting.jpg') + '?v=37';
         if (avImg && avImg.getAttribute('src') !== wantAv) avImg.setAttribute('src', wantAv);
       } else if (SPRITES[id]) {
         var avImgA = o.tag.querySelector('.mring img');
         var isWorkA = (p.status === 'working' || p.status === 'meeting');
         var prefix = id === 'reika' ? 'leika' : id;
-        var wantAvA = 'assets/avatars/' + prefix + (isWorkA ? '-working.jpg' : '-resting.jpg') + '?v=36';
+        var wantAvA = 'assets/avatars/' + prefix + (isWorkA ? '-working.jpg' : '-resting.jpg') + '?v=37';
         if (avImgA && avImgA.getAttribute('src') !== wantAvA) avImgA.setAttribute('src', wantAvA);
       }
       o.wrap.classList.toggle('is-offline', st === 'offline');
